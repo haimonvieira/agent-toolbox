@@ -13,6 +13,22 @@ repositórios de origem recebem push semanal, então uma cópia ficaria defasada
 skills não declara licença, o que impede redistribuição. Cada ficha traz o commit exato.
 
 Para aplicar no seu agente: `python3 scripts/emit_config.py --tool omp` (ou `claude-code`, `opencode`).
+
+## Instalar tudo com um comando
+
+Instala skills, plugins, MCPs e hooks no Claude Code, OpenCode e omp. Só adiciona o que falta, não sobrescreve nada e faz backup (`*.bak-<data>`) de cada config que muda.
+
+```bash
+# qualquer um dos dois
+npx -y github:haimonvieira/agent-toolbox
+curl -fsSL https://raw.githubusercontent.com/haimonvieira/agent-toolbox/main/install.sh | bash
+```
+
+Opções: `--dry-run` (só mostra), `--only skills,plugins,mcps,hooks`, `--tool claude-code,opencode,omp`. MCPs que pedem token (`${VAR}`) leem do ambiente ou de `~/.config/agent-toolbox/.env`; sem a variável, o MCP é pulado e avisado.
+
+Para atualizar o repo com o que está na sua máquina agora: `npx -y github:haimonvieira/agent-toolbox sync` (ou `python3 scripts/sync_local.py`), depois commit.
+
+Para trazer o que está instalado na máquina (`~/.agents`, `~/.claude`, `~/.config/opencode`, `~/.omp`) para o repositório: `python3 scripts/sync_local.py`. Ele grava `inventory/local-snapshot.json` (sem segredos) e [docs/commands.md](docs/commands.md), com os comandos de instalação de cada skill, plugin, MCP e hook no OpenCode, omp e Claude Code.
 Para consumir por agente: [`catalog.json`](catalog.json).
 
 ---

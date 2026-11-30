@@ -1,0 +1,22 @@
+{
+  "name": "agent-toolbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Instala skills, plugins, MCPs e hooks para Claude Code, OpenCode e omp com um comando.",
+  "type": "module",
+  "bin": {
+    "agent-toolbox": "bin/agent-toolbox.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "config/",
+    "inventory/",
+    "mine/",
+    "install.sh"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

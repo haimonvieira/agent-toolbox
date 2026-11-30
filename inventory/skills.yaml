@@ -1,7 +1,7 @@
 # Skills inventory — Phase 3. 333 Claude copies converted to per-skill symlinks.
 # Sensitive managed-skill names/paths are sanitized placeholders (<private-project>, <private-org>).
-generated: '2026-10-25'
-total_entries: 468
+generated: '2026-11-30'
+total_entries: 547
 scope_note: 'Paths use ~ for the home directory. Duplicate copies are recorded, not removed. Harness consumption
   is inferred from the directory layout each harness reads.
 
@@ -17255,3 +17255,714 @@ entries:
   dynamic: false
   canonical_candidate: false
   claude_path_type: null
+- name: "action-domain-responder"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/action-domain-responder"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "agents-sdk"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/agents-sdk", "~/.claude/skills/agents-sdk"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "application-layer"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/application-layer"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "architecture-migration"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/architecture-migration"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "architecture-patterns"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/architecture-patterns"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-atlas"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-atlas"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-design-md"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-design-md"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-doctor"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-doctor"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-inspiration"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-inspiration"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-motion-study"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-motion-study"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-section-loop"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-section-loop"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards-setup"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/awwwards-setup"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "basin"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/basin", "~/.claude/skills/basin"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "better-design"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.config/opencode/skills/better-design"]
+  source: null
+  install_method: "manual copy"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "bounded-contexts"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/bounded-contexts"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "brand-landingpage"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/brand-landingpage", "~/.claude/skills/brand-landingpage"]
+  source: "wshobson/agents"
+  install_method: "skills CLI: npx skills add wshobson/agents"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "cf-cli"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/cf-cli", "~/.claude/skills/cf-cli"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "chief-of-staff"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/chief-of-staff"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "claude-handoff"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/claude-handoff"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "cloudflare-app-bootstrap"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/cloudflare-app-bootstrap", "~/.claude/skills/cloudflare-app-bootstrap"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "cloudflare-email-service"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/cloudflare-email-service", "~/.claude/skills/cloudflare-email-service"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "cloudflare-one"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/cloudflare-one", "~/.claude/skills/cloudflare-one"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "cloudflare-one-migrations"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/cloudflare-one-migrations", "~/.claude/skills/cloudflare-one-migrations"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "configure-rag-rat-dream"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/configure-rag-rat-dream", "~/.claude/skills/configure-rag-rat-dream"]
+  source: "cq27-dev/rag-rat"
+  install_method: "skills CLI: npx skills add cq27-dev/rag-rat"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "conversion-tracking"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/conversion-tracking", "~/.claude/skills/conversion-tracking"]
+  source: "coreyhaines31/marketingskills"
+  install_method: "skills CLI: npx skills add coreyhaines31/marketingskills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "dependency-injection"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/dependency-injection"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "distribution-patterns"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/distribution-patterns"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "domain-events"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/domain-events"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "dream-review"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/dream-review", "~/.claude/skills/dream-review"]
+  source: "cq27-dev/rag-rat"
+  install_method: "skills CLI: npx skills add cq27-dev/rag-rat"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "durable-objects"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/durable-objects", "~/.claude/skills/durable-objects"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "event-sourcing"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/event-sourcing"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "events"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/events", "~/.claude/skills/events"]
+  source: "coreyhaines31/marketingskills"
+  install_method: "skills CLI: npx skills add coreyhaines31/marketingskills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "framework-integration"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/framework-integration"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "frameworks-on-cloudflare"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/frameworks-on-cloudflare", "~/.claude/skills/frameworks-on-cloudflare"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "gateway-workers"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/gateway-workers", "~/.claude/skills/gateway-workers"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "git-guardrails-claude-code"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/git-guardrails-claude-code"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "implement-spec"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/implement-spec"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "infrastructure-boundaries"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/infrastructure-boundaries"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "init-rag-rat"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/init-rag-rat", "~/.claude/skills/init-rag-rat"]
+  source: "cq27-dev/rag-rat"
+  install_method: "skills CLI: npx skills add cq27-dev/rag-rat"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "k2"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/k2", "~/.claude/skills/k2"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "landing-page-conversion-audit"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/landing-page-conversion-audit", "~/.claude/skills/landing-page-conversion-audit"]
+  source: "autonnel/autonnel-skills"
+  install_method: "skills CLI: npx skills add autonnel/autonnel-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "lgpd"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/lgpd", "~/.claude/skills/lgpd"]
+  source: null
+  install_method: "manual copy"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "link-building"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/link-building", "~/.claude/skills/link-building"]
+  source: "coreyhaines31/marketingskills"
+  install_method: "skills CLI: npx skills add coreyhaines31/marketingskills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "loop-me"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/loop-me"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "maestri-computer"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/maestri-computer", "~/.claude/skills/maestri-computer"]
+  source: null
+  install_method: "manual copy"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "migrate-to-shoehorn"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/migrate-to-shoehorn"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "motion-authoring"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/motion-authoring"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "nextjs-on-cloudflare"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/nextjs-on-cloudflare", "~/.claude/skills/nextjs-on-cloudflare"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "persistence-patterns"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/persistence-patterns"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "php-domain-modeling"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/php-domain-modeling"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "php-pro"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/php-pro"]
+  source: "Jeffallan/claude-skills"
+  install_method: "skills CLI: npx skills add Jeffallan/claude-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "planning-with-files"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/planning-with-files", "~/.claude/skills/planning-with-files"]
+  source: "othmanadi/planning-with-files"
+  install_method: "skills CLI: npx skills add othmanadi/planning-with-files"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "pr"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/pr"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "recreate"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/recreate"]
+  source: "INSANE0777/awwwards-skills"
+  install_method: "skills CLI: npx skills add INSANE0777/awwwards-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "reliable-messaging"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/reliable-messaging"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "retro"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/retro"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "reverse-any-video"
+  status: Installed
+  scope: global
+  harnesses: ["claude", "opencode"]
+  local_paths: ["~/.agents/skills/reverse-any-video", "~/.claude/skills/reverse-any-video", "~/.config/opencode/skills/reverse-any-video"]
+  source: "heygen-com/hyperframes"
+  install_method: "skills CLI: npx skills add heygen-com/hyperframes"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "reverse-engineer-marketing"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/reverse-engineer-marketing", "~/.claude/skills/reverse-engineer-marketing"]
+  source: "coreyhaines31/marketingskills"
+  install_method: "skills CLI: npx skills add coreyhaines31/marketingskills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "sandbox-migrate-to-next"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/sandbox-migrate-to-next", "~/.claude/skills/sandbox-migrate-to-next"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "sandbox-next"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/sandbox-next", "~/.claude/skills/sandbox-next"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "sandbox-stable"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/sandbox-stable", "~/.claude/skills/sandbox-stable"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "scaffold-exercises"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/scaffold-exercises"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "security-architecture"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/security-architecture"]
+  source: "garrettw/php-arch-skills"
+  install_method: "skills CLI: npx skills add garrettw/php-arch-skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "setup-pre-commit"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/setup-pre-commit"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "setup-ts-deep-modules"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/setup-ts-deep-modules"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "software-factory"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/software-factory"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "style-sampling"
+  status: Installed
+  scope: global
+  harnesses: ["claude", "opencode"]
+  local_paths: ["~/.agents/skills/style-sampling", "~/.claude/skills/style-sampling", "~/.config/opencode/skills/style-sampling"]
+  source: "heygen-com/hyperframes"
+  install_method: "skills CLI: npx skills add heygen-com/hyperframes"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "system-design"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/system-design", "~/.claude/skills/system-design"]
+  source: "anthropics/knowledge-work-plugins"
+  install_method: "skills CLI: npx skills add anthropics/knowledge-work-plugins"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "turnstile-spin"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/turnstile-spin", "~/.claude/skills/turnstile-spin"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "ui-ux-pro-max"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/ui-ux-pro-max", "~/.claude/skills/ui-ux-pro-max"]
+  source: "nextlevelbuilder/ui-ux-pro-max-skill"
+  install_method: "skills CLI: npx skills add nextlevelbuilder/ui-ux-pro-max-skill"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "using-rag-rat"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/using-rag-rat", "~/.claude/skills/using-rag-rat"]
+  source: "cq27-dev/rag-rat"
+  install_method: "skills CLI: npx skills add cq27-dev/rag-rat"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "web-perf"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/web-perf", "~/.claude/skills/web-perf"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "workers-best-practices"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/workers-best-practices", "~/.claude/skills/workers-best-practices"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "workers-development"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/workers-development", "~/.claude/skills/workers-development"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "workers-profiling"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/workers-profiling", "~/.claude/skills/workers-profiling"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "wrangler"
+  status: Installed
+  scope: global
+  harnesses: ["opencode", "claude"]
+  local_paths: ["~/.agents/skills/wrangler", "~/.claude/skills/wrangler"]
+  source: "cloudflare/skills"
+  install_method: "skills CLI: npx skills add cloudflare/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "writing-beats"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/writing-beats"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "writing-fragments"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/writing-fragments"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "writing-shape"
+  status: Installed
+  scope: global
+  harnesses: ["opencode"]
+  local_paths: ["~/.agents/skills/writing-shape"]
+  source: "mattpocock/skills"
+  install_method: "skills CLI: npx skills add mattpocock/skills"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py

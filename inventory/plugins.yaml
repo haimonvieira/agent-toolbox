@@ -526,6 +526,69 @@ plugins:
   notes: Pinned as opencode-mem@2.34.0 on 2026-10-25 (was @latest).
   evidence_level: Verified locally
   floating: false
+- name: "@tarquinen/opencode-dcp@latest"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"@tarquinen/opencode-dcp@latest\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "context-mode"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"context-mode\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "ecc-universal"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"ecc-universal\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "ecc@ecc"
+  status: Installed (enabled)
+  harnesses: ["claude"]
+  scope: user
+  install_method: "claude plugin install ecc@ecc"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "mattpocock-skills@claude-plugins-official"
+  status: Installed (enabled)
+  harnesses: ["claude"]
+  scope: user
+  install_method: "claude plugin install mattpocock-skills@claude-plugins-official"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "opencode-mobile-notifications"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"opencode-mobile-notifications\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "opencode-mobile@latest"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"opencode-mobile@latest\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "opencode-todolist"
+  status: Installed (enabled)
+  harnesses: ["opencode"]
+  scope: user
+  install_method: "add \"opencode-todolist\" to \"plugin\" in ~/.config/opencode/opencode.json"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "render@anthropic-plugin-directory"
+  status: Installed (enabled)
+  harnesses: ["claude"]
+  scope: user
+  install_method: "claude plugin install render@anthropic-plugin-directory"
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
 orphaned_or_stale:
 - name: superpowers (old cache)
   version: 6.3.0

@@ -83,6 +83,7 @@ diff -ru /tmp/skill-update/skills/<name> ~/.agents/skills/<name> | head -100
 
 ## After updating: documentation checklist
 
+- [ ] `python3 scripts/sync_local.py` (refreshes `inventory/local-snapshot.json` and `docs/commands.md`); then `--diff` must report zero gaps
 - [ ] `inventory/harnesses.yaml` version + binary path
 - [ ] `./scripts/audit.sh` run and drift reviewed; update curated inventory manually if needed
 - [ ] `inventory/mcps.yaml` package version

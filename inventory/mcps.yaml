@@ -622,6 +622,150 @@ mcps:
   pinned_version: null
   recommended_pin: plugin-managed; pin the plugin instead
   last_verified: '2026-10-25'
+- name: "Figma Desktop"
+  status: Configured
+  transport: http
+  harnesses: ["omp"]
+  config_paths: ["~/.omp/agent/mcp.json"]
+  url: "https://mcp.figma.com/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "awwwards"
+  status: Configured
+  transport: local
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  command: "npx -y awwwards-mcp@1.22.0"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "better-design"
+  status: Configured
+  transport: http
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  url: "https://better-design.com/api/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "browse"
+  status: Configured
+  transport: stdio
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  command: "~/.local/bin/browse mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "graft"
+  status: Configured
+  transport: stdio
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  command: "graft mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "hostinger"
+  status: Configured
+  transport: http
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  url: "https://mcp.hostinger.com"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "inspo"
+  status: Configured
+  transport: remote
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  url: "https://inspomcp.dev/api/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "mobbin"
+  status: Configured
+  transport: remote
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  url: "https://api.mobbin.com/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "omgskills-my-skills"
+  status: Configured
+  transport: http
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  url: "https://omgskills.com/my/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "openreels"
+  status: Configured
+  transport: http
+  harnesses: ["claude"]
+  config_paths: ["~/.claude.json"]
+  url: "http://127.0.0.1:43341/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "penpot"
+  status: Configured
+  transport: http
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  url: "https://design.penpot.app/mcp/stream"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "playwright"
+  status: Configured
+  transport: local
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  command: "npx -y @playwright/mcp@0.0.86 --headless --isolated --browser chromium --block-service-workers --output-dir ~/.local/share/opencode-design-stack/playwright-output"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "rea"
+  status: Configured
+  transport: stdio
+  harnesses: ["agents", "claude", "opencode", "omp"]
+  config_paths: ["~/.agents/mcp.json", "~/.claude.json", "~/.config/opencode/opencode.json", "~/.omp/agent/mcp.json"]
+  command: "npx -y rea-agents@6.8.0 mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "refcat"
+  status: Configured
+  transport: remote
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  url: "https://mcp.refcat.app/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "render"
+  status: Configured
+  transport: remote
+  harnesses: ["opencode"]
+  config_paths: ["~/.config/opencode/opencode.json"]
+  url: "https://mcp.render.com/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
+- name: "skillselion"
+  status: Configured
+  transport: http
+  harnesses: ["claude", "opencode"]
+  config_paths: ["~/.claude.json", "~/.config/opencode/opencode.json"]
+  url: "https://mcp.skillselion.com/mcp"
+  environment_variables: []
+  last_verified: '2026-11-30'
+  evidence_level: Discovered by scripts/sync_local.py
 removed:
 - name: openagents
   category: mcp
