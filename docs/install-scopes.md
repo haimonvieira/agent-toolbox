@@ -1,4 +1,4 @@
-# Instalação e escopos do Agent Toolbox 0.4.0
+# Instalação e escopos do Agent Toolbox 0.4.1
 
 O Agent Toolbox usa os diretórios reconhecidos pelo OpenCode V2. Veja a [documentação de skills](https://opencode.ai/docs/skills/), [configuração](https://opencode.ai/docs/config/) e [plugins](https://opencode.ai/docs/plugins/).
 
@@ -130,7 +130,7 @@ Update usa o catálogo da versão executada, não busca versões flutuantes. Só
 | Hook RTK | Gerador oficial testado | Integração implementada | Manual |
 | Semgrep | Instalação por uv | Integração implementada | Manual se executável ausente |
 
-A matriz de CI executa testes do instalador em ubuntu-latest, macos-latest e windows-latest. Os três jobs da v0.4.0 passaram: https://github.com/haimonvieira/agent-toolbox/actions/runs/47405807255. Isso não garante que todos os servidores e plugins terceiros funcionam em todos os sistemas. Linux é o ambiente de teste real do conjunto de ferramentas. No Windows, execute npx.cmd no PowerShell se houver restrição de scripts; WSL2 é alternativa para ferramentas que não tenham binário nativo e usa o HOME Linux separado. Para RTK, adicione ~/.local/bin ao PATH (no Windows, %USERPROFILE%\.local\bin). Instale uv/pipx quando necessário.
+A matriz de CI da 0.4.1 está configurada para testar Node 22.x, 24.x e 26.x em ubuntu-latest, macos-latest e windows-latest, inclusive a instalação do tarball real. Node 20 encerrou o suporte em 24/03/2026; o requisito mínimo agora é Node 22, preferindo a última atualização de uma linha LTS suportada. Veja https://nodejs.org/en/about/previous-releases. Os três jobs da v0.4.0 passaram: https://github.com/haimonvieira/agent-toolbox/actions/runs/47405807255. Isso não garante que todos os servidores e plugins terceiros funcionam em todos os sistemas. Linux é o ambiente de teste real do conjunto de ferramentas. No Windows, execute npx.cmd no PowerShell se houver restrição de scripts; WSL2 é alternativa para ferramentas que não tenham binário nativo e usa o HOME Linux separado. Para RTK, adicione ~/.local/bin ao PATH (no Windows, %USERPROFILE%\.local\bin). Instale uv/pipx quando necessário.
 
 ## 6. Segurança
 

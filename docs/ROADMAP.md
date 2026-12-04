@@ -345,3 +345,7 @@ Consultadas em 2026-12-04; revalidar a versão alvo em cada PR.
 | AT-036 | [#40](https://github.com/haimonvieira/agent-toolbox/issues/40) | 0.9.0 |
 | AT-037 | [#41](https://github.com/haimonvieira/agent-toolbox/issues/41) | 1.0.0 |
 | AT-038 | [#42](https://github.com/haimonvieira/agent-toolbox/issues/42) | 1.0.0 |
+
+### Decisão AT-005: runtime e distribuição
+
+Node 20 encerrou o suporte em 24/03/2026. A versão 0.4.1 exige Node >=22 e testa as linhas LTS 22.x, 24.x e 26.x (patch mais recente disponível no runner) nos três sistemas. A matriz valida o pacote e operações locais, não certifica todos os componentes terceiros. Publicação npm continua fora desta etapa. Fonte: https://nodejs.org/en/about/previous-releases.

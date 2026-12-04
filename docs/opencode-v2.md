@@ -1,6 +1,6 @@
 # Agent Toolbox para OpenCode V2
 
-Base verificada em 04/12/2026: OpenCode 2.4.1, Node >=20, Linux/macOS/Windows (suporte por componente; testes reais em Linux). O Toolbox é um instalador explícito: instalar apenas o pacote npm não altera o ambiente do agente.
+Base verificada em 04/12/2026: OpenCode 2.4.1, Node >=22, Linux/macOS/Windows (suporte por componente; testes reais em Linux). O Toolbox é um instalador explícito: instalar apenas o pacote npm não altera o ambiente do agente.
 
 ## Instalar
 
@@ -14,7 +14,7 @@ bash install.sh
 Ou, após criar o pacote com npm pack --pack-destination dist:
 
 ~~~bash
-npx -y ./dist/haimonvieira-agent-toolbox-0.4.0.tgz install
+npx -y ./dist/haimonvieira-agent-toolbox-0.4.1.tgz install
 ~~~
 
 Instalação diretamente do GitHub:
@@ -49,7 +49,7 @@ Na v0.4.0 o padrão global das skills é ~/.agents/skills. O usuário escolhe es
 | agent-toolbox install --only tools --tool rtk | Instala RTK |
 | agent-toolbox install --only hooks | Gera hook RTK e informa hooks manuais |
 
-Requisitos: Node.js >=20, npm, Git, curl e tar para RTK. Graphify e Semgrep requerem uv ou, quando suportado, pipx. Adicione ~/.local/bin ao PATH. Não execute como root. Respeite a política de scripts do npm: OpenCode usa o postinstall oficial do pacote @opencode/cli. O instalador não muda políticas globais.
+Requisitos: Node.js >=22, npm, Git, curl e tar para RTK. Graphify e Semgrep requerem uv ou, quando suportado, pipx. Adicione ~/.local/bin ao PATH. Não execute como root. Respeite a política de scripts do npm: OpenCode usa o postinstall oficial do pacote @opencode/cli. O instalador não muda políticas globais.
 
 ## Organização
 
@@ -86,7 +86,7 @@ MCP remoto não é um programa para baixar: é uma conexão HTTPS. MCP local npm
 
 Execute agent-toolbox doctor, opencode --version, opencode mcp list e opencode plugin list. Execute as consultas a partir da pasta pessoal (cd ~). A listagem dentro do repositório retornou vazia, mas a listagem global confirmou os 14 IDs: 10 plugins npm/Git e 4 hooks locais. Não confunda instalação ou configuração com carregamento em execução.
 
-Atualize pins e fontes em catalogs/opencode-v2/ após verificar upstream e compatibilidade V2; execute npm test e npm pack --dry-run. O npm package usa uma allowlist de arquivos e não inclui snapshots pessoais, .env, caches, backups ou históricos.
+Atualize pins e fontes em catalogs/opencode-v2/ após verificar upstream e compatibilidade V2; execute npm test e npm run test:package. O pacote npm possui allowlist exata verificada por tests/package-files.json. O smoke instala o tarball em consumidor temporário com configuração npm isolada, confere SHA-512, dependências e arquivos, testa a CLI e preservação do HOME. Não inclui snapshots pessoais, .env, caches, backups ou históricos.
 
 Referências oficiais: https://opencode.ai/docs/, https://opencode.ai/docs/config/, https://opencode.ai/docs/mcp-servers/, https://opencode.ai/docs/plugins/, https://opencode.ai/docs/migrate-v1/, https://github.com/vercel-labs/skills, https://github.com/rtk-ai/rtk, https://github.com/Graphify-Labs/graphify e https://github.com/Graphify-Labs/graphify-opencode-plugin.
 

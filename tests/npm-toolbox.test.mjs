@@ -8,7 +8,7 @@ import {parse} from "jsonc-parser";
 import {pathToFileURL} from "node:url";
 const cli=path.resolve("bin/agent-toolbox.mjs");
 function fixture(t){
- const home=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),"toolbox-test-")));
+ const home=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),"toolbox-test-")));
  t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
  const config=path.join(home,"config","opencode");
  fs.mkdirSync(config,{recursive:true});
@@ -167,12 +167,12 @@ test("scope resolution uses injected XDG paths, preserves cwd and canonical proj
  const f=fixture(t),project=path.join(f.home,"Projeto com espaço e ação");fs.mkdirSync(project);
  const env={XDG_CONFIG_HOME:path.join(f.home,"config"),XDG_DATA_HOME:path.join(f.home,"dados")};
  const loc=locations({"--scope":"project","--project-dir":"."},f.home,project,env);
- assert.equal(loc.projectDir,fs.realpathSync(project));
+ assert.equal(loc.projectDir,fs.realpathSync.native(project));
  assert.equal(loc.skillDir,path.join(loc.projectDir,".agents","skills"));
  assert.equal(loc.configDir,path.join(loc.projectDir,".opencode"));
  const global=locations({"--target":"opencode"},f.home,project,env);
- assert.equal(global.skillDir,path.join(fs.realpathSync(f.home),"config","opencode","skills"));
- assert.equal(global.dataDir,path.join(fs.realpathSync(f.home),"dados","agent-toolbox"));
+ assert.equal(global.skillDir,path.join(fs.realpathSync.native(f.home),"config","opencode","skills"));
+ assert.equal(global.dataDir,path.join(fs.realpathSync.native(f.home),"dados","agent-toolbox"));
  assert.throws(()=>locations({},f.home,project,{XDG_CONFIG_HOME:"relative"}),/absolute/);
  assert.throws(()=>locations({"--scope":"project","--project-dir":f.home},f.home,project,env),/not home/);
  assert.throws(()=>locations({"--scope":"project","--project-dir":path.parse(project).root},f.home,project,env),/not home/);
@@ -479,4 +479,19 @@ test("failed recovery preserves original staging and guard rather than destroyin
  assert.ok(stage);assert.equal(fs.readFileSync(path.join(loc.skillDir,stage,"skill","SKILL.md"),"utf8"),original);
  assert.ok(fs.existsSync(path.join(loc.skillDir,".agent-toolbox-operation.lock")));
  const info=f.run("locks");assert.match(info.stdout,/Pending artifact \(preserved\)/);
+});
+
+test("implicit project cwd with Unicode copies complete bundled skill and preserves hash",t=>{
+ const f=fixture(t),project=path.join(f.home,"projeto com espaço e ação");fs.mkdirSync(project);
+ const run=(...args)=>spawnSync(process.execPath,[cli,...args],{cwd:project,env:f.env,encoding:"utf8",timeout:30000});
+ const r=run("install","--scope","project","--skill","incident-response");
+ assert.equal(r.status,0,r.stdout+"\n"+r.stderr);
+ const store=path.join(project,".agents","skills"),dst=path.join(store,"incident-response");
+ for(const rel of ["SKILL.md","assets/slack-post-template.md","references/common-errors.md","scripts/parse_logs.py","tests/test-cases.json"]){
+  assert.deepEqual(fs.readFileSync(path.join(dst,rel)),fs.readFileSync(path.resolve("mine/incident-response",rel)));
+ }
+ assert.equal(run("update","--scope","project","--skill","incident-response").status,0);
+ assert.equal(run("uninstall","--scope","project","--skill","incident-response","--yes").status,0);
+ assert.ok(!fs.existsSync(dst));
+ assert.ok(!fs.readdirSync(store).some(n=>n.startsWith(".toolbox-")));
 });
