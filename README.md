@@ -4,7 +4,7 @@ Ambiente de agentes de IA reproduzível com um comando, priorizando **OpenCode V
 
 ## Instalação rápida
 
-Requisitos: Node.js 20+, npm e Git. Linux, macOS e Windows (compatibilidade por componente; Linux testado localmente). Para RTK: curl e tar. Para ferramentas Python: uv ou pipx conforme a ferramenta.
+Requisitos: Node.js 22+ (recomendado: uma linha LTS atual 22, 24 ou 26), npm e Git. Linux, macOS e Windows (compatibilidade por componente; Linux testado localmente). Para RTK: curl e tar. Para ferramentas Python: uv ou pipx conforme a ferramenta.
 
 ```bash
 npx -y github:haimonvieira/agent-toolbox install
@@ -24,7 +24,7 @@ cd agent-toolbox
 bash install.sh
 ```
 
-O nome npm escolhido é `@haimonvieira/agent-toolbox` (o nome sem escopo já está ocupado). **A versão 0.4.0 ainda não foi publicada no npm.** Após a publicação, use `npx -y @haimonvieira/agent-toolbox install` ou instale a CLI globalmente e execute `agent-toolbox install`. Nenhum postinstall oculto altera a configuração.
+O nome npm escolhido é `@haimonvieira/agent-toolbox` (o nome sem escopo já está ocupado). **A versão 0.4.1 ainda não foi publicada no npm.** Após a publicação, use `npx -y @haimonvieira/agent-toolbox install` ou instale a CLI globalmente e execute `agent-toolbox install`. Nenhum postinstall oculto altera a configuração.
 
 ## Escolha onde instalar
 
@@ -38,7 +38,7 @@ A CLI abre um assistente no terminal quando chamada sem opções. Escolha instal
 | Projeto | install --scope project --profile development |
 | Pasta personalizada | install --scope custom --skills-dir "CAMINHO" --profile design |
 
-Perfis: full, minimal, development, design e security. Na evolução 0.4.1, o assistente sugere minimal e a instalação sem terminal exige uma seleção explícita ou --yes. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
+Perfis: full, minimal, development, design e security. Na versão 0.4.1, o assistente sugere minimal e a instalação sem terminal exige uma seleção explícita ou --yes. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
 
 Leia o [guia de escopos, Windows/macOS/Linux e manutenção](docs/install-scopes.md) antes de instalar. O instalador não requer permissão de administrador nem configura todos os usuários da máquina.
 
@@ -104,8 +104,8 @@ O instalador preserva entradas existentes, aceita JSONC, faz backup antes de alt
 
 - [Guia completo OpenCode V2](docs/opencode-v2.md)
 - [Catálogos por categoria](catalogs/opencode-v2/README.md)
-- [Documentação histórica](LEGACY.md)
-- [Baseline de engenharia e evidências](docs/ENGINEERING-BASELINE.md)
-- [Roadmap técnico até 1.0.0](docs/ROADMAP.md)
+- [Documentação histórica](https://github.com/haimonvieira/agent-toolbox/blob/main/LEGACY.md)
+- [Baseline de engenharia e evidências](https://github.com/haimonvieira/agent-toolbox/blob/main/docs/ENGINEERING-BASELINE.md)
+- [Roadmap técnico até 1.0.0](https://github.com/haimonvieira/agent-toolbox/blob/main/docs/ROADMAP.md)
 
-Validação local: `npm ci --ignore-scripts && npm test && npm pack --dry-run`. O CI executa os testes npm em Linux, macOS e Windows e a auditoria histórica no Linux. A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.
+Validação local: `npm ci --ignore-scripts && npm test && npm run test:package`. O CI valida as linhas Node 22, 24 e 26 em Linux, macOS e Windows (nove combinações), com instalação real do tarball e conferência exata dos arquivos distribuídos. A auditoria histórica roda no Linux. Consulte o [changelog](CHANGELOG.md) e [a documentação oficial de versões Node.js](https://nodejs.org/en/about/previous-releases). A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.
