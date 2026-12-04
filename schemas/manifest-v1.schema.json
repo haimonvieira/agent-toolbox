@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-toolbox.local/schemas/manifest-v1.schema.json",
+  "title": "Agent Toolbox portable manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "opencode"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^2\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "project",
+        "custom"
+      ]
+    },
+    "skillTarget": {
+      "enum": [
+        "shared",
+        "opencode",
+        "claude-code"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$",
+            "maxLength": 180
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+            "maxLength": 64
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$",
+            "maxLength": 40
+          },
+          "enabled": {
+            "const": false
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowUnreviewedSources": {
+          "const": false
+        },
+        "allowLifecycleScripts": {
+          "const": false
+        },
+        "enableRemoteMcp": {
+          "const": false
+        },
+        "telemetry": {
+          "const": false
+        }
+      },
+      "required": [
+        "allowUnreviewedSources",
+        "allowLifecycleScripts",
+        "enableRemoteMcp",
+        "telemetry"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "agent",
+    "scope",
+    "skillTarget",
+    "components",
+    "policy"
+  ]
+}
