@@ -104,5 +104,7 @@ O instalador preserva entradas existentes, aceita JSONC, faz backup antes de alt
 - [Guia completo OpenCode V2](docs/opencode-v2.md)
 - [Catálogos por categoria](catalogs/opencode-v2/README.md)
 - [Documentação histórica](LEGACY.md)
+- [Baseline de engenharia e evidências](docs/ENGINEERING-BASELINE.md)
+- [Roadmap técnico até 1.0.0](docs/ROADMAP.md)
 
 Validação local: `npm ci --ignore-scripts && npm test && npm pack --dry-run`. O CI executa os testes npm em Linux, macOS e Windows e a auditoria histórica no Linux. A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.

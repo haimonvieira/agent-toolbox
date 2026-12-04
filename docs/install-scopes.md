@@ -99,8 +99,8 @@ Update usa o catálogo da versão executada, não busca versões flutuantes. Só
 
 | Componente | Linux | macOS | Windows nativo |
 |---|---|---|---|
-| Destinos e skills | Testado localmente | CI previsto | CI previsto |
-| Configuração JSON/JSONC, MCP remoto, perfis e lock | Testado localmente | CI previsto | CI previsto |
+| Destinos e skills | Testado localmente | CI aprovado | CI aprovado |
+| Configuração JSON/JSONC, MCP remoto, perfis e lock | Testado localmente | CI aprovado | CI aprovado |
 | OpenCode via npm | Suportado; instalação prévia preservada | Caminho implementado | Caminho npm implementado sem chamar .cmd por shell |
 | Plugins globais | Testado individualmente na 0.3.0 | Integração implementada | Integração implementada, ainda sem teste completo |
 | MCPs npm locais | Testado na 0.3.0 | Integração implementada | Entrada JS resolvida pelo manifesto npm; sem teste completo |
@@ -108,7 +108,7 @@ Update usa o catálogo da versão executada, não busca versões flutuantes. Só
 | Hook RTK | Gerador oficial testado | Integração implementada | Manual |
 | Semgrep | Instalação por uv | Integração implementada | Manual se executável ausente |
 
-A matriz de CI executa testes do instalador em ubuntu-latest, macos-latest e windows-latest. Isso não garante que todos os servidores e plugins terceiros funcionam em todos os sistemas. Linux é o ambiente de teste real do conjunto de ferramentas. No Windows, execute npx.cmd no PowerShell se houver restrição de scripts; WSL2 é alternativa para ferramentas que não tenham binário nativo e usa o HOME Linux separado. Para RTK, adicione ~/.local/bin ao PATH (no Windows, %USERPROFILE%\.local\bin). Instale uv/pipx quando necessário.
+A matriz de CI executa testes do instalador em ubuntu-latest, macos-latest e windows-latest. Os três jobs da v0.4.0 passaram: https://github.com/haimonvieira/agent-toolbox/actions/runs/47405807255. Isso não garante que todos os servidores e plugins terceiros funcionam em todos os sistemas. Linux é o ambiente de teste real do conjunto de ferramentas. No Windows, execute npx.cmd no PowerShell se houver restrição de scripts; WSL2 é alternativa para ferramentas que não tenham binário nativo e usa o HOME Linux separado. Para RTK, adicione ~/.local/bin ao PATH (no Windows, %USERPROFILE%\.local\bin). Instale uv/pipx quando necessário.
 
 ## 6. Segurança
 
