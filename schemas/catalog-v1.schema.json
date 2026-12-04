@@ -1,0 +1,910 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Toolbox canonical catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+          },
+          "category": {
+            "enum": [
+              "skill",
+              "plugin",
+              "mcp",
+              "hook",
+              "tool"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "git"
+                  },
+                  "repository": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                  },
+                  "commit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[a-f0-9]{40}$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^(?:[A-Za-z0-9_.-]+/)+SKILL\\.md$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "repository",
+                  "commit"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "bundled"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^(?:[A-Za-z0-9_.-]+/)+SKILL\\.md$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "path"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "npm"
+                  },
+                  "package": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 214,
+                    "pattern": "^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "package",
+                  "version"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "pypi"
+                  },
+                  "package": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "package",
+                  "version"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "remote"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024,
+                    "pattern": "^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/%-]*)?$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "release"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024,
+                    "pattern": "^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/%-]*)?$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                  },
+                  "assets": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "patternProperties": {
+                      "^(linux|darwin|win32)-(x64|arm64)$": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "file": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\.(?:tar\\.gz|zip)$"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "file",
+                          "sha256"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url",
+                  "version",
+                  "assets"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "binary"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "generated"
+                  },
+                  "tool": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "tool"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "external"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024,
+                    "pattern": "^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/%-]*)?$"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            ]
+          },
+          "install": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "git-skill"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "bundled-skill"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "npm-plugin"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "git-plugin"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "npm-tool"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "uv-tool"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "release-tool"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "prerequisite"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "optional"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "catalog-only"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "generated-hook"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "review-hook"
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "remote-mcp"
+                  },
+                  "config": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "remote"
+                      },
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024,
+                        "pattern": "^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/%-]*)?$"
+                      },
+                      "disabled": {
+                        "const": true
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "patternProperties": {
+                          "^[A-Za-z][A-Za-z0-9-]*$": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "pattern": "^\\{env:[A-Z][A-Z0-9_]*\\}$"
+                          }
+                        }
+                      },
+                      "oauth": {
+                        "const": false
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "url",
+                      "disabled"
+                    ]
+                  }
+                },
+                "required": [
+                  "strategy",
+                  "config"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "npm-mcp"
+                  },
+                  "bin": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+                    },
+                    "maxItems": 30
+                  }
+                },
+                "required": [
+                  "strategy",
+                  "bin",
+                  "args"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "binary-mcp"
+                  },
+                  "bin": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+                    },
+                    "maxItems": 30
+                  }
+                },
+                "required": [
+                  "strategy",
+                  "bin",
+                  "args"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "uv-mcp"
+                  },
+                  "bin": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  },
+                  "args": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+                    },
+                    "maxItems": 30
+                  },
+                  "environment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "SEMGREP_SEND_METRICS": {
+                        "const": "off"
+                      }
+                    },
+                    "required": [
+                      "SEMGREP_SEND_METRICS"
+                    ]
+                  }
+                },
+                "required": [
+                  "strategy",
+                  "bin",
+                  "args",
+                  "environment"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "strategy": {
+                    "const": "manual"
+                  },
+                  "config": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "remote"
+                      },
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024,
+                        "pattern": "^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/%-]*)?$"
+                      },
+                      "disabled": {
+                        "const": true
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "patternProperties": {
+                          "^[A-Za-z][A-Za-z0-9-]*$": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "pattern": "^\\{env:[A-Z][A-Z0-9_]*\\}$"
+                          }
+                        }
+                      },
+                      "oauth": {
+                        "const": false
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "url",
+                      "disabled"
+                    ]
+                  }
+                },
+                "required": [
+                  "strategy"
+                ]
+              }
+            ]
+          },
+          "runtimeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+          },
+          "license": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "unknown",
+                  "declared"
+                ]
+              },
+              "expression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9.+-]+$"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "compatibility": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "agents": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "shared-skills",
+                    "opencode-v2",
+                    "claude-code-skills"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "scopes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "global",
+                    "project",
+                    "custom"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "platforms": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "linux",
+                    "darwin",
+                    "win32"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "status": {
+                "enum": [
+                  "declared",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "agents",
+              "scopes",
+              "platforms",
+              "status"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "level": {
+                "enum": [
+                  "source-recorded",
+                  "bundled",
+                  "registered",
+                  "configured",
+                  "package-verified",
+                  "local-version",
+                  "release-verified",
+                  "unknown"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "recordedAt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10,
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "level",
+              "recordedAt"
+            ]
+          },
+          "dependencies": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "required": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+                },
+                "uniqueItems": true
+              },
+              "optional": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "required",
+              "optional"
+            ]
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+            },
+            "uniqueItems": true
+          },
+          "overlaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$"
+            },
+            "uniqueItems": true
+          },
+          "auth": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "environment": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "uniqueItems": true
+              },
+              "connection": {
+                "enum": [
+                  "not-applicable",
+                  "unknown",
+                  "manual"
+                ]
+              }
+            },
+            "required": [
+              "environment",
+              "connection"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "name",
+          "source",
+          "install",
+          "license",
+          "compatibility",
+          "evidence",
+          "dependencies",
+          "conflicts",
+          "overlaps",
+          "auth"
+        ]
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "categories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "tools",
+                  "skills",
+                  "mcps",
+                  "plugins",
+                  "hooks"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "skills": {
+              "oneOf": [
+                {
+                  "const": "all"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            }
+          },
+          "required": [
+            "categories",
+            "skills"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "components",
+    "profiles"
+  ]
+}

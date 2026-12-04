@@ -48,12 +48,12 @@
   {
     "name": "browseros-neo",
     "status": "manual",
-    "reason": "Local desktop relay required",
     "config": {
       "type": "remote",
       "url": "http://127.0.0.1:9010/mcp",
       "disabled": true
-    }
+    },
+    "reason": "Local desktop relay required"
   },
   {
     "name": "cloudflare-api",
@@ -176,12 +176,12 @@
   {
     "name": "obsidian-mcp-connector",
     "status": "manual",
-    "reason": "Local desktop relay required",
     "config": {
       "type": "remote",
       "url": "http://127.0.0.1:27200/mcp",
       "disabled": true
-    }
+    },
+    "reason": "Local desktop relay required"
   },
   {
     "name": "omgskills",

@@ -1,6 +1,6 @@
 # ADR-002: Fonte canônica do catálogo e evidência
 
-**Status:** proposta para adoção na 0.5.0 (AT-006).
+**Status:** adotado na implementação AT-006, sujeito ao gate de CI. Consulte [catálogo v1](../catalog-v1.md).
 **Contexto:** a CLI moderna lê catalogs/opencode-v2, enquanto o repositório mantém inventários, perfis e scripts históricos.
 
 ## Decisão proposta

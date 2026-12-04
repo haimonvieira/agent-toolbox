@@ -10,6 +10,7 @@
     "CHANGELOG.md",
     "NOTICE",
     "bin/agent-toolbox.mjs",
+    "catalogs/catalog-v1.json",
     "catalogs/opencode-v2/README.md",
     "catalogs/opencode-v2/hooks.json",
     "catalogs/opencode-v2/mcps.json",
@@ -17,9 +18,11 @@
     "catalogs/opencode-v2/profiles.json",
     "catalogs/opencode-v2/skills.json",
     "catalogs/opencode-v2/tools.json",
+    "docs/catalog-v1.md",
     "docs/install-scopes.md",
     "docs/opencode-v2.md",
     "lib/adapters/opencode-v2-config.mjs",
+    "lib/core/catalog.mjs",
     "lib/core/operation-locks.mjs",
     "lib/core/paths.mjs",
     "lib/core/preflight.mjs",
@@ -40,7 +43,8 @@
     "mine/skills/acquire-codebase-knowledge/assets/templates/TESTING.md",
     "mine/skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
     "mine/skills/acquire-codebase-knowledge/references/stack-detection.md",
-    "mine/skills/acquire-codebase-knowledge/scripts/scan.py"
+    "mine/skills/acquire-codebase-knowledge/scripts/scan.py",
+    "schemas/catalog-v1.schema.json"
   ],
   "engines": {
     "node": ">=22"
@@ -51,10 +55,13 @@
     "url": "git+https://github.com/haimonvieira/agent-toolbox.git"
   },
   "dependencies": {
+    "ajv": "8.20.0",
     "jsonc-parser": "3.3.1"
   },
   "scripts": {
-    "test": "node --test tests/npm-toolbox.test.mjs",
-    "test:package": "node tests/package-smoke.mjs"
+    "test": "node --test tests/npm-toolbox.test.mjs tests/catalog-v1.test.mjs && node scripts/catalog-v1.mjs --check",
+    "test:package": "node tests/package-smoke.mjs",
+    "catalog:check": "node scripts/catalog-v1.mjs --check",
+    "catalog:generate": "node scripts/catalog-v1.mjs --generate"
   }
 }
