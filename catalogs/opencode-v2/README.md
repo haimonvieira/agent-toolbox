@@ -1,23 +1,10 @@
 # Catálogos OpenCode V2
 
-Referência de instalação e evidências. Consulte o [guia](../../docs/opencode-v2.md).
+Fonte canônica: [catalog-v1.json](../catalog-v1.json). Este documento e os JSONs V2 são projeções geradas; consulte [guia](../../docs/opencode-v2.md) e [schema](../../schemas/catalog-v1.schema.json).
 
-## Tools (8)
+Metadados de compatibilidade são declarados, não certificação de runtime. Licença desconhecida não significa licença concedida.
 
-[JSON](tools.json)
-
-| Item | Status | Origem / pacote |
-|---|---|---|
-| opencode | npm | @opencode/cli@2.4.1 |
-| rtk | release | https://github.com/rtk-ai/rtk/releases/tag/v1.3.0 |
-| git | prerequisite | Local / ver documentação |
-| node | prerequisite | Local / ver documentação |
-| uv | optional | https://docs.astral.sh/uv/ |
-| graphify | uv | graphifyy==0.9.126 |
-| browse | npm | @opencode/browse@0.1.5 |
-| open-code-review | catalog-only | @alibaba-group/open-code-review@1.14.5 |
-
-## Skills (147)
+## skills (147)
 
 [JSON](skills.json)
 
@@ -168,27 +155,10 @@ Referência de instalação e evidências. Consulte o [guia](../../docs/opencode
 | writing-plans | installable | obra/superpowers |
 | writing-skills | installable | obra/superpowers |
 | zeroize-audit | installable | trailofbits/skills |
-| incident-response | bundled | Local / ver documentação |
-| acquire-codebase-knowledge | bundled | Local / ver documentação |
+| incident-response | bundled | mine/incident-response/SKILL.md |
+| acquire-codebase-knowledge | bundled | mine/skills/acquire-codebase-knowledge/SKILL.md |
 
-## Plugins (10)
-
-[JSON](plugins.json)
-
-| Item | Status | Origem / pacote |
-|---|---|---|
-| @dietrichgebert/ponytail@5.3.3 | candidate | Local / ver documentação |
-| opencode-todolist@0.6.1 | candidate | Local / ver documentação |
-| opencode-mobile-notifications@0.1.2 | candidate | Local / ver documentação |
-| github:vercel/vercel-plugin#e7876914cc0828f2e2111090b6c2f9bcb1132b4b | candidate | Local / ver documentação |
-| @tarquinen/opencode-dcp@3.2.2 | candidate | Local / ver documentação |
-| context-mode@2.2.5 | candidate | Local / ver documentação |
-| graphify-opencode@1.1.1 | candidate | Local / ver documentação |
-| oh-my-opencode-slim@3.0.8 | candidate | Local / ver documentação |
-| envsitter-guard@0.1.0 | candidate | Local / ver documentação |
-| opencode-mem@2.34.0 | candidate | Local / ver documentação |
-
-## Mcps (37)
+## mcps (37)
 
 [JSON](mcps.json)
 
@@ -232,7 +202,24 @@ Referência de instalação e evidências. Consulte o [guia](../../docs/opencode
 | teams-mcp | npm | @floriscornel/teams-mcp@1.0.1 |
 | ui8 | remote | https://mcp.ui8.net/mcp |
 
-## Hooks (4)
+## plugins (10)
+
+[JSON](plugins.json)
+
+| Item | Status | Origem / pacote |
+|---|---|---|
+| @dietrichgebert/ponytail@5.3.3 | candidate | @dietrichgebert/ponytail@5.3.3 |
+| opencode-todolist@0.6.1 | candidate | opencode-todolist@0.6.1 |
+| opencode-mobile-notifications@0.1.2 | candidate | opencode-mobile-notifications@0.1.2 |
+| github:vercel/vercel-plugin#e7876914cc0828f2e2111090b6c2f9bcb1132b4b | candidate | github:vercel/vercel-plugin#e7876914cc0828f2e2111090b6c2f9bcb1132b4b |
+| @tarquinen/opencode-dcp@3.2.2 | candidate | @tarquinen/opencode-dcp@3.2.2 |
+| context-mode@2.2.5 | candidate | context-mode@2.2.5 |
+| graphify-opencode@1.1.1 | candidate | graphify-opencode@1.1.1 |
+| oh-my-opencode-slim@3.0.8 | candidate | oh-my-opencode-slim@3.0.8 |
+| envsitter-guard@0.1.0 | candidate | envsitter-guard@0.1.0 |
+| opencode-mem@2.34.0 | candidate | opencode-mem@2.34.0 |
+
+## hooks (4)
 
 [JSON](hooks.json)
 
@@ -243,6 +230,21 @@ Referência de instalação e evidências. Consulte o [guia](../../docs/opencode
 | lgpd-code-review.js | review | Registered in global V2 listing; hardcoded machine path and private skill dependency. Requires authorized source and portability review. |
 | rtk.ts | generated | Local / ver documentação |
 
+## tools (8)
+
+[JSON](tools.json)
+
+| Item | Status | Origem / pacote |
+|---|---|---|
+| opencode | npm | @opencode/cli@2.4.1 |
+| rtk | release | https://github.com/rtk-ai/rtk/releases/tag/v1.3.0 |
+| git | prerequisite | Local / ver documentação |
+| node | prerequisite | Local / ver documentação |
+| uv | optional | https://docs.astral.sh/uv/ |
+| graphify | uv | graphifyy==0.9.126 |
+| browse | npm | @opencode/browse@0.1.5 |
+| open-code-review | catalog-only | @alibaba-group/open-code-review@1.14.5 |
+
 ## Perfis
 
-[profiles.json](profiles.json) define full, minimal, development, design e security. Consulte [escopos e perfis](../../docs/install-scopes.md).
+[profiles.json](profiles.json): full, minimal, development, design, security.

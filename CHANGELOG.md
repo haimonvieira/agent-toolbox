@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.4.1 (release candidate)
+## Unreleased (0.5.0)
+
+- AT-006: catálogo canônico versionado com 206 componentes, schema estrito, projeções V2 e validação de referências.
+
+## 0.4.1
 
 - AT-001: baseline de engenharia, roadmap e ADRs.
 - AT-002: resolução de paths e escopos; proteção contra links/junções e descoberta de configuração V2.

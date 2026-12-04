@@ -2,61 +2,61 @@
   {
     "spec": "@dietrichgebert/ponytail@5.3.3",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "ponytail"
+    "id": "ponytail",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "opencode-todolist@0.6.1",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "aiev.todolist"
+    "id": "aiev.todolist",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "opencode-mobile-notifications@0.1.2",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "opencode-notify-callback"
+    "id": "opencode-notify-callback",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "github:vercel/vercel-plugin#e7876914cc0828f2e2111090b6c2f9bcb1132b4b",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "vercel-plugin"
+    "id": "vercel-plugin",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "@tarquinen/opencode-dcp@3.2.2",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "opencode-dcp"
+    "id": "opencode-dcp",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "context-mode@2.2.5",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "context-mode"
+    "id": "context-mode",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "graphify-opencode@1.1.1",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "graphify.opencode"
+    "id": "graphify.opencode",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "oh-my-opencode-slim@3.0.8",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "oh-my-opencode-slim"
+    "id": "oh-my-opencode-slim",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "envsitter-guard@0.1.0",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "envsitter-guard"
+    "id": "envsitter-guard",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   },
   {
     "spec": "opencode-mem@2.34.0",
     "status": "candidate",
-    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested.",
-    "id": "opencode-mem"
+    "id": "opencode-mem",
+    "evidence": "Exact pinned package installed with native OpenCode 2.4.1 CLI in isolated HOME; plugin ID observed in global listing on 2026-12-04. Feature execution not tested."
   }
 ]

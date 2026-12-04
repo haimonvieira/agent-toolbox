@@ -1,122 +1,122 @@
 [
   {
     "name": "accessibility-audit",
+    "status": "installable",
     "source": "cuellarfr/design-skills",
     "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
     "path": "skills/accessibility-audit/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "agentic-actions-auditor",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "agentic-design",
+    "status": "installable",
     "source": "Hyper-AI-Lab/agentic-design",
     "commit": "b021fdf581b033c9ed1c0a43759a1ea0054094c7",
     "path": "skills/agentic-design/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "agentic-design-review",
+    "status": "installable",
     "source": "Hyper-AI-Lab/agentic-design",
     "commit": "b021fdf581b033c9ed1c0a43759a1ea0054094c7",
     "path": "skills/agentic-design-review/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "agents-sdk",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/agents-sdk/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "anti-ai-slop-writing",
+    "status": "installable",
     "source": "jalaalrd/anti-ai-slop-writing",
     "commit": "63255f9bbb75a265dc5786a04535cd033f487756",
     "path": "skills/anti-ai-slop-writing/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "audit-reference-originality",
+    "status": "installable",
     "source": "MengTo/Skills",
     "commit": "3a8517e09e9a258a8b8a1dfdb71579abe75f1c22",
     "path": "agent-skills/codex/audit-reference-originality/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "awwwards-atlas",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-atlas/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-design-md",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-design-md/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-doctor",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-doctor/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-inspiration",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-inspiration/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-motion-study",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-motion-study/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-section-loop",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-section-loop/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "awwwards-setup",
+    "status": "installable",
     "source": "INSANE0777/awwwards-skills",
     "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
     "path": "skills/awwwards-setup/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "basin",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/basin/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
@@ -126,218 +126,218 @@
   },
   {
     "name": "brainstorming",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/brainstorming/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "brand-landingpage",
+    "status": "installable",
     "source": "wshobson/agents",
     "commit": "c96b5f6552dba32e4492307493ee613581430715",
     "path": "plugins/brand-landingpage/skills/brand-landingpage/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "break-ui",
+    "status": "installable",
     "source": "emilkowalski/skills",
     "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
     "path": "skills/break-ui/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "browser-testing-with-devtools",
+    "status": "installable",
     "source": "addyosmani/agent-skills",
     "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
     "path": "skills/browser-testing-with-devtools/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "browseros-neo",
+    "status": "installable",
     "source": "browseros-ai/browseros",
     "commit": "aaeebd6a2a0cefb52a0568cf4fb35eb745b0d4da",
     "path": "skills/browseros-neo/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cf-cli",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
     "path": "skills/cf-cli/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "chrome-mcp-troubleshooting",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/chrome-mcp-troubleshooting/skills/chrome-mcp-troubleshooting/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ci-cd-and-automation",
+    "status": "installable",
     "source": "addyosmani/agent-skills",
     "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
     "path": "skills/ci-cd-and-automation/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ci-cd-security",
+    "status": "installable",
     "source": "superagent-ai/skills",
     "commit": "0da315b873ed141025fa601ed6e0ebe0c878d5af",
     "path": "skills/ci-cd-security/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cloudflare",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
     "path": "skills/cloudflare/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cloudflare-app-bootstrap",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/cloudflare-app-bootstrap/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cloudflare-email-service",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/cloudflare-email-service/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cloudflare-one",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/cloudflare-one/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "cloudflare-one-migrations",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/cloudflare-one-migrations/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "code-review",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "58af1d77d729302e277e034758973e42561a63f8",
     "path": "skills/engineering/code-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "codebase-design",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "path": "skills/engineering/codebase-design/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "critique-information-density",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "visual-critique/skills/critique-information-density/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "debug",
+    "status": "installable",
     "source": "anthropics/knowledge-work-plugins",
     "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
     "path": "engineering/skills/debug/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "design-critique",
+    "status": "installable",
     "source": "cuellarfr/design-skills",
     "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
     "path": "skills/design-critique/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "design-debt-audit",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "design-ops/skills/design-debt-audit/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "design-engineering",
+    "status": "installable",
     "source": "AgentsORG/design-engineering",
     "commit": "a79af5c5161dfa36a5cf2ab6423528936bc76df3",
     "path": "skills/design-engineering/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "design-everyday-things",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "design-everyday-things/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "diagnosing-bugs",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "path": "skills/engineering/diagnosing-bugs/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "dispatching-parallel-agents",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/dispatching-parallel-agents/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "domain-modeling",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "58af1d77d729302e277e034758973e42561a63f8",
     "path": "skills/engineering/domain-modeling/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "dream-review",
+    "status": "installable",
     "source": "cq27-dev/rag-rat",
     "commit": "b7b928733db8462cbd014a84d089d2ab444e28d6",
     "path": "plugin/skills/dream-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "durable-objects",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/durable-objects/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
@@ -347,106 +347,106 @@
   },
   {
     "name": "error-handling-ux",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "interaction-design/skills/error-handling-ux/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "executing-plans",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/executing-plans/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "figma",
+    "status": "installable",
     "source": "heygen-com/hyperframes",
     "commit": "b6cfb496b3476e26d2b9171df5e6e611d78e83ae",
     "path": "skills/figma/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "figma-design-to-code",
+    "status": "installable",
     "source": "figma/mcp-server-guide",
     "commit": "32148902b8b40873145127839ed5bd8df8d48e4f",
     "path": "skills/figma-design-to-code/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "figma-use",
+    "status": "installable",
     "source": "figma/mcp-server-guide",
     "commit": "32148902b8b40873145127839ed5bd8df8d48e4f",
     "path": "skills/figma-use/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "find-skills",
+    "status": "installable",
     "source": "vercel-labs/skills",
     "commit": "e7fd0e9e52f029fe87729d8185cb8caf7049f678",
     "path": "skills/find-skills/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "finishing-a-development-branch",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/finishing-a-development-branch/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "form-design",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "interaction-design/skills/form-design/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "frameworks-on-cloudflare",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/frameworks-on-cloudflare/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "frontend-ui-engineering",
+    "status": "installable",
     "source": "addyosmani/agent-skills",
     "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
     "path": "skills/frontend-ui-engineering/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "gateway-workers",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/gateway-workers/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "gh-cli",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/gh-cli/skills/gh-cli/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "git-workflow-and-versioning",
+    "status": "installable",
     "source": "addyosmani/agent-skills",
     "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
     "path": "skills/git-workflow-and-versioning/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
@@ -456,98 +456,98 @@
   },
   {
     "name": "hallmark",
+    "status": "installable",
     "source": "Nutlope/hallmark",
     "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
     "path": "skills/hallmark/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "hyperframes",
+    "status": "installable",
     "source": "heygen-com/hyperframes",
     "commit": "27d9f2a40f3ae929c128cc16d6b754b78231265b",
     "path": "skills/hyperframes/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "hyperframes-cli",
+    "status": "installable",
     "source": "heygen-com/hyperframes",
     "commit": "27d9f2a40f3ae929c128cc16d6b754b78231265b",
     "path": "skills/hyperframes-cli/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "hyperframes-registry",
+    "status": "installable",
     "source": "heygen-com/hyperframes",
     "commit": "27d9f2a40f3ae929c128cc16d6b754b78231265b",
     "path": "skills/hyperframes-registry/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "impeccable",
+    "status": "installable",
     "source": "pbakaus/impeccable",
     "commit": "ffa209d130a8f7dd46f63b461d26c7d3f0a32911",
     "path": ".opencode/skills/impeccable/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "implement",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "58af1d77d729302e277e034758973e42561a63f8",
     "path": "skills/engineering/implement/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "improve-app",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "improve-app/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "incline",
+    "status": "installable",
     "source": "allisonllx/incline",
     "commit": "ea1a1c7cb695176ed86ae4f895e98bf115cb86e8",
     "path": "skills/incline/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "influence-psychology",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "influence-psychology/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "information-architecture",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "ux-strategy/skills/information-architecture/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "init-rag-rat",
+    "status": "installable",
     "source": "cq27-dev/rag-rat",
     "commit": "b7b928733db8462cbd014a84d089d2ab444e28d6",
     "path": "plugin/skills/init-rag-rat/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "interaction-design",
+    "status": "installable",
     "source": "cuellarfr/design-skills",
     "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
     "path": "skills/interaction-design/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
@@ -557,18 +557,18 @@
   },
   {
     "name": "jobs-to-be-done",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "jobs-to-be-done/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "k2",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/k2/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
@@ -618,82 +618,82 @@
   },
   {
     "name": "make-interfaces-feel-better",
+    "status": "installable",
     "source": "jakubkrehel/make-interfaces-feel-better",
     "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
     "path": "skills/make-interfaces-feel-better/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "microinteractions",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "microinteractions/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "nextjs-on-cloudflare",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/nextjs-on-cloudflare/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail-audit",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail-audit/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail-debt",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail-debt/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail-gain",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail-gain/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail-help",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail-help/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ponytail-review",
+    "status": "installable",
     "source": "DietrichGebert/ponytail",
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
     "path": "skills/ponytail-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "receiving-code-review",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/receiving-code-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
@@ -703,428 +703,428 @@
   },
   {
     "name": "remotion-best-practices",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-best-practices/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-captions",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-captions/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-create",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-create/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-docs",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-docs/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-interactivity",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-interactivity/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-maps",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-maps/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-markup",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-markup/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-multimedia",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-multimedia/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-render",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-render/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-saas",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-saas/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-studio",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-studio/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-to-hyperframes",
+    "status": "installable",
     "source": "heygen-com/hyperframes",
     "commit": "b6cfb496b3476e26d2b9171df5e6e611d78e83ae",
     "path": "skills/remotion-to-hyperframes/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "remotion-upgrade",
+    "status": "installable",
     "source": "remotion-dev/skills",
     "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
     "path": "skills/remotion-upgrade/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "requesting-code-review",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/requesting-code-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "research",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "path": "skills/engineering/research/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "review-animations",
+    "status": "installable",
     "source": "emilkowalski/skills",
     "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
     "path": "skills/review-animations/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "sandbox-migrate-to-next",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/sandbox-migrate-to-next/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "sandbox-next",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/sandbox-next/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "sandbox-stable",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/sandbox-stable/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "search-ux",
+    "status": "installable",
     "source": "Owl-Listener/designer-skills",
     "commit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
     "path": "interaction-design/skills/search-ux/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "second-opinion",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "security-review",
+    "status": "installable",
     "source": "getsentry/skills",
     "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
     "path": "skills/security-review/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "semgrep",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/static-analysis/skills/semgrep/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "semgrep-rule-creator",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "semgrep-rule-variant-creator",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "shadcn",
+    "status": "installable",
     "source": "shadcn-ui/ui",
     "commit": "4057453399be6b9737a1645da46a78acc415c93a",
     "path": "skills/shadcn/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "skill-creator",
+    "status": "installable",
     "source": "anthropics/skills",
     "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
     "path": "skills/skill-creator/SKILL.md",
-    "status": "installable",
     "evidence": "local Git checkout verified; original staged deletions preserved"
   },
   {
     "name": "steve-jobs-design-review",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "steve-jobs-design-review/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "subagent-driven-development",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/subagent-driven-development/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "systematic-debugging",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/systematic-debugging/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "tdd",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "path": "skills/engineering/tdd/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "test-driven-development",
+    "status": "installable",
     "source": "addyosmani/agent-skills",
     "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
     "path": "skills/test-driven-development/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "turnstile-spin",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/turnstile-spin/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ui-ux-pro-max",
+    "status": "installable",
     "source": "nextlevelbuilder/ui-ux-pro-max-skill",
     "commit": "eceaaca451febd5d6928f7edde90809ad20d7831",
     "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ui-verification",
+    "status": "installable",
     "source": "mblode/agent-skills",
     "commit": "cd9c7b63b8f65ee7e5bd288bdf643a2f0f1d59ec",
     "path": "skills/ui-verification/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "using-git-worktrees",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/using-git-worktrees/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "using-rag-rat",
+    "status": "installable",
     "source": "cq27-dev/rag-rat",
     "commit": "b7b928733db8462cbd014a84d089d2ab444e28d6",
     "path": "plugin/skills/using-rag-rat/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "using-superpowers",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/using-superpowers/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "ux-critique",
+    "status": "installable",
     "source": "Thecsiz/ux-critique",
     "commit": "3da293cafb639195bf71797590081d4ffb0045ba",
     "path": "skills/ux-critique/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "ux-heuristics",
+    "status": "installable",
     "source": "wondelai/skills",
     "commit": "436074a61568d7805e94607bdedec4a73784a6da",
     "path": "ux-heuristics/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "ux-research",
+    "status": "installable",
     "source": "cuellarfr/design-skills",
     "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
     "path": "skills/ux-research/SKILL.md",
-    "status": "installable",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
   {
     "name": "verification-before-completion",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/verification-before-completion/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "web-design-guidelines",
+    "status": "installable",
     "source": "vercel-labs/agent-skills",
     "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
     "path": "skills/web-design-guidelines/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "web-perf",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/web-perf/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "workers-best-practices",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/workers-best-practices/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "workers-development",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/workers-development/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "workers-profiling",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/workers-profiling/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "wrangler",
+    "status": "installable",
     "source": "cloudflare/skills",
     "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
     "path": "skills/wrangler/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "writing-for-agents",
+    "status": "installable",
     "source": "mattpocock/skills",
     "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
     "path": "skills/productivity/writing-for-agents/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "writing-plans",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/writing-plans/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "writing-skills",
+    "status": "installable",
     "source": "obra/superpowers",
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
     "path": "skills/writing-skills/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "zeroize-audit",
+    "status": "installable",
     "source": "trailofbits/skills",
     "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
     "path": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
-    "status": "installable",
     "evidence": "local skills lock; upstream availability tested at install"
   },
   {
     "name": "incident-response",
-    "path": "mine/incident-response/SKILL.md",
-    "status": "bundled"
+    "status": "bundled",
+    "path": "mine/incident-response/SKILL.md"
   },
   {
     "name": "acquire-codebase-knowledge",
-    "path": "mine/skills/acquire-codebase-knowledge/SKILL.md",
-    "status": "bundled"
+    "status": "bundled",
+    "path": "mine/skills/acquire-codebase-knowledge/SKILL.md"
   }
 ]

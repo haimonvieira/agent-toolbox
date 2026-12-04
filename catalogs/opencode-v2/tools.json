@@ -1,15 +1,15 @@
 [
   {
     "name": "opencode",
-    "package": "@opencode/cli@2.4.1",
     "status": "npm",
+    "package": "@opencode/cli@2.4.1",
     "evidence": "official V2 package, registry and local version verified"
   },
   {
     "name": "rtk",
-    "version": "1.3.0",
     "status": "release",
     "url": "https://github.com/rtk-ai/rtk/releases/tag/v1.3.0",
+    "version": "1.3.0",
     "assets": {
       "linux-x64": {
         "file": "rtk-x86_64-unknown-linux-musl.tar.gz",

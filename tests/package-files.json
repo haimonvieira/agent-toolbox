@@ -4,6 +4,7 @@
   "NOTICE",
   "README.md",
   "bin/agent-toolbox.mjs",
+  "catalogs/catalog-v1.json",
   "catalogs/opencode-v2/README.md",
   "catalogs/opencode-v2/hooks.json",
   "catalogs/opencode-v2/mcps.json",
@@ -11,9 +12,11 @@
   "catalogs/opencode-v2/profiles.json",
   "catalogs/opencode-v2/skills.json",
   "catalogs/opencode-v2/tools.json",
+  "docs/catalog-v1.md",
   "docs/install-scopes.md",
   "docs/opencode-v2.md",
   "lib/adapters/opencode-v2-config.mjs",
+  "lib/core/catalog.mjs",
   "lib/core/operation-locks.mjs",
   "lib/core/paths.mjs",
   "lib/core/preflight.mjs",
@@ -35,5 +38,6 @@
   "mine/skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
   "mine/skills/acquire-codebase-knowledge/references/stack-detection.md",
   "mine/skills/acquire-codebase-knowledge/scripts/scan.py",
-  "package.json"
+  "package.json",
+  "schemas/catalog-v1.schema.json"
 ]
