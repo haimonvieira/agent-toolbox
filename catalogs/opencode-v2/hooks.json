@@ -1,0 +1,29 @@
+[
+  {
+    "name": "better-design.js",
+    "status": "review",
+    "reason": "Registered in global V2 listing; local hook invokes external Better Design tooling. Review source/distribution before copying.",
+    "id": "better-design",
+    "evidence": "Registered in global V2 listing; local hook invokes external Better Design tooling. Review source/distribution before copying."
+  },
+  {
+    "name": "graphify.js",
+    "status": "review",
+    "reason": "Registered in global V2 listing; local Graphify hook overlaps with the npm plugin. Keep manual to avoid duplicate interception.",
+    "id": "graphify-12a250d6",
+    "evidence": "Registered in global V2 listing; local Graphify hook overlaps with the npm plugin. Keep manual to avoid duplicate interception."
+  },
+  {
+    "name": "lgpd-code-review.js",
+    "status": "review",
+    "reason": "Registered in global V2 listing; hardcoded machine path and private skill dependency. Requires authorized source and portability review.",
+    "id": "lgpd-code-review",
+    "evidence": "Registered in global V2 listing; hardcoded machine path and private skill dependency. Requires authorized source and portability review."
+  },
+  {
+    "name": "rtk.ts",
+    "status": "generated",
+    "evidence": "Registered in global V2 listing; official RTK 1.3.0 generator tested in isolated HOME; supports V2 setup and execute.before.",
+    "id": "rtk"
+  }
+]

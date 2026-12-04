@@ -6,7 +6,7 @@
   "generated_at": "2026-10-25T11:16:43Z",
   "counts": {
     "skills": 36,
-    "mcps": 10,
+    "mcps": 9,
     "recommended": 12,
     "origins_known": 7
   },
@@ -369,7 +369,7 @@
       "dir": "skill-creator",
       "name": "skill-creator",
       "category": "meta",
-      "description": "Cria, avalia e melhora skills para agentes de IA seguindo práticas de referência (MCP, OpenAI, Claude). Use quando o usuário quiser: criar uma skill nova, revisar uma skill existente, converter instruções em skill, integrar skill com servidor MCP, testar validar ou distribuir uma skill, decidir entre skill vs MCP vs ferramenta nativa, gerar estrutura de skill, validar frontmatter e corpo, adicionar scripts/referências/assets, empacotar skill para distribuição, ou revisar se uma skill está completa e funcional. Suporta skills no formato SKILL.md (Anthropic/OpenAI compatível), integração MCP, criação de servidores MCP e empacotamento de plugins. Usa o servidor MCP 'skill-creator' e os scripts de scaffold/validação/teste para garantir qualidade verificável.",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
       "resources": {
         "scripts": true,
         "references": true,
@@ -378,11 +378,11 @@
       "origin": {
         "repo": "https://github.com/anthropics/skills",
         "path": "skills/skill-creator/SKILL.md",
-        "license": "Apache-2.0 (código original da Anthropic) + MIT (partes autorais)",
+        "license": "Apache-2.0",
         "install": "npx skills add anthropics/skills@skill-creator",
         "confidence": "confirmado",
-        "note": "A versão local foi reescrita (92 → 463 linhas) e ganhou servidor MCP, validadores e testes. O código de terceiros está preservado em mine/skill-creator/ com LICENSE.txt.",
-        "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+        "note": "Usa a versão oficial da Anthropic sem alterações; a versão reescrita em mine/skill-creator foi removida.",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
       },
       "page": "skills/skill-creator.md"
     },
@@ -608,19 +608,6 @@
       "env_vars": [],
       "header_names": [],
       "page": "mcps/sequential-thinking.md"
-    },
-    {
-      "name": "skill-creator",
-      "transport": "stdio",
-      "enabled": true,
-      "url": null,
-      "command": "python3",
-      "args": [
-        "$HOME/agent-toolbox/mine/skill-creator/mcp/skill-server.py"
-      ],
-      "env_vars": [],
-      "header_names": [],
-      "page": "mcps/skill-creator.md"
     }
   ],
   "recommended": [

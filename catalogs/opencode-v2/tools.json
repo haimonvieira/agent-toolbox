@@ -1,0 +1,64 @@
+[
+  {
+    "name": "opencode",
+    "package": "@opencode/cli@2.4.1",
+    "status": "npm",
+    "evidence": "official V2 package, registry and local version verified"
+  },
+  {
+    "name": "rtk",
+    "version": "1.3.0",
+    "status": "release",
+    "url": "https://github.com/rtk-ai/rtk/releases/tag/v1.3.0",
+    "assets": {
+      "linux-x64": {
+        "file": "rtk-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163"
+      },
+      "linux-arm64": {
+        "file": "rtk-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "82c3f2e3e60dc11f7e2c55656ca262fd52108ebe521f5cd3cae90c6a17691dc9"
+      },
+      "darwin-x64": {
+        "file": "rtk-x86_64-apple-darwin.tar.gz",
+        "sha256": "c60a043078b119053d9ddad781778007f1483e78e567900a3218dc5a48b6ee2f"
+      },
+      "darwin-arm64": {
+        "file": "rtk-aarch64-apple-darwin.tar.gz",
+        "sha256": "f815ede4d19294150fb4d5cd6be337a2007ac621b8d3f669f5c9dce7996ef134"
+      }
+    },
+    "evidence": "Exact published release assets and SHA256 from GitHub"
+  },
+  {
+    "name": "git",
+    "status": "prerequisite"
+  },
+  {
+    "name": "node",
+    "status": "prerequisite"
+  },
+  {
+    "name": "uv",
+    "status": "optional",
+    "url": "https://docs.astral.sh/uv/"
+  },
+  {
+    "name": "graphify",
+    "status": "uv",
+    "package": "graphifyy==0.9.126",
+    "evidence": "local CLI version and exact PyPI distribution verified"
+  },
+  {
+    "name": "browse",
+    "status": "npm",
+    "package": "@opencode/browse@0.1.5",
+    "evidence": "official npm package and exact local version verified"
+  },
+  {
+    "name": "open-code-review",
+    "status": "catalog-only",
+    "package": "@alibaba-group/open-code-review@1.14.5",
+    "reason": "Global npm inventory; usage and V2 integration not tested"
+  }
+]

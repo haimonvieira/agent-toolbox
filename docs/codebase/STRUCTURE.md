@@ -14,7 +14,7 @@
 | `tests/` | Python unit tests for audit and profiles | `tests/test_audit.py`, `tests/test_profiles.py` |
 | `skills/` | Generated skill catalog pages | `scripts/build.py`, `README.md` |
 | `.github/workflows/` | CI validation workflow | `.github/workflows/validate-toolbox.yml` |
-| `mine/` | Locally authored skill content and supporting assets | `mine/incident-response/SKILL.md`, `mine/skill-creator/SKILL.md` |
+| `mine/` | Locally authored skill content and supporting assets | `mine/incident-response/SKILL.md`, `mine/skills/acquire-codebase-knowledge/SKILL.md` |
 
 ## 2) Entry Points
 

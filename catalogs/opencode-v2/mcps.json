@@ -1,0 +1,356 @@
+[
+  {
+    "name": "aas-core",
+    "status": "manual",
+    "reason": "pinned npm version 19.15.0 returned E404"
+  },
+  {
+    "name": "awwwards",
+    "status": "npm",
+    "package": "awwwards-mcp@1.22.0",
+    "bin": "awwwards-mcp",
+    "args": [],
+    "evidence": "exact version and bin verified with npm registry"
+  },
+  {
+    "name": "better-design",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://better-design.com/api/mcp",
+      "disabled": true,
+      "headers": {
+        "Authorization": "{env:BETTER_DESIGN_AUTHORIZATION}",
+        "X-Better-Design-Client": "{env:BETTER_DESIGN_X_BETTER_DESIGN_CLIENT}"
+      }
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "betterstack",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.betterstack.com",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "browse",
+    "status": "binary",
+    "bin": "browse",
+    "args": [
+      "mcp"
+    ],
+    "evidence": "official Browse CLI installed by tools category; browser extension setup separate"
+  },
+  {
+    "name": "browseros-neo",
+    "status": "manual",
+    "reason": "Local desktop relay required",
+    "config": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9010/mcp",
+      "disabled": true
+    }
+  },
+  {
+    "name": "cloudflare-api",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "codebase-memory",
+    "status": "manual",
+    "reason": "requires external application or executable; portable installer not verified"
+  },
+  {
+    "name": "codegraph",
+    "status": "manual",
+    "reason": "requires external application or executable; portable installer not verified"
+  },
+  {
+    "name": "deepwiki",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "doop",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://doop.design/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "emblematic",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://emblematic.dev/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "figma",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.figma.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "graft",
+    "status": "manual",
+    "reason": "requires external application or executable; portable installer not verified"
+  },
+  {
+    "name": "graphify",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://api.graphify.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "hostinger",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.hostinger.com",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "hostinger-api",
+    "status": "manual",
+    "reason": "requires external application or executable; portable installer not verified"
+  },
+  {
+    "name": "insomnia",
+    "status": "npm",
+    "package": "mcp-insomnia@0.8.2",
+    "bin": "mcp-insomnia",
+    "args": [],
+    "evidence": "exact version and bin verified with npm registry"
+  },
+  {
+    "name": "inspo",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://inspomcp.dev/api/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "mobbin",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://api.mobbin.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "obsidian-mcp-connector",
+    "status": "manual",
+    "reason": "Local desktop relay required",
+    "config": {
+      "type": "remote",
+      "url": "http://127.0.0.1:27200/mcp",
+      "disabled": true
+    }
+  },
+  {
+    "name": "omgskills",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://omgskills.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "omgskills-my-skills",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://omgskills.com/my/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "onepagelove",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://api.onepagelove.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "pencil",
+    "status": "manual",
+    "reason": "requires external application or executable; portable installer not verified"
+  },
+  {
+    "name": "penpot",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://design.penpot.app/mcp/stream",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "playwright",
+    "status": "npm",
+    "package": "@playwright/mcp@0.0.86",
+    "bin": "playwright-mcp",
+    "args": [
+      "--headless",
+      "--isolated",
+      "--browser",
+      "chromium",
+      "--block-service-workers"
+    ],
+    "evidence": "exact version and bin verified with npm registry"
+  },
+  {
+    "name": "rea",
+    "status": "npm",
+    "package": "rea-agents@6.8.0",
+    "bin": "rea",
+    "args": [
+      "mcp"
+    ],
+    "evidence": "exact version and bin verified with npm registry"
+  },
+  {
+    "name": "refcat",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.refcat.app/mcp",
+      "disabled": true,
+      "oauth": false,
+      "headers": {
+        "Authorization": "{env:REFCAT_AUTHORIZATION}"
+      }
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "render",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.render.com/mcp",
+      "disabled": true,
+      "headers": {
+        "Authorization": "{env:RENDER_AUTHORIZATION}"
+      }
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "saasinspo",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://saasinspo.com/api/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "semgrep",
+    "status": "uv",
+    "package": "semgrep==1.188.0",
+    "bin": "semgrep",
+    "args": [
+      "mcp",
+      "-t",
+      "stdio"
+    ],
+    "environment": {
+      "SEMGREP_SEND_METRICS": "off"
+    },
+    "evidence": "local binary version verified"
+  },
+  {
+    "name": "skillselion",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.skillselion.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "styleguide",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.styleguide.fyi/mcp",
+      "disabled": true,
+      "oauth": false
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "taste",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.buildwithtaste.com/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  },
+  {
+    "name": "teams-mcp",
+    "status": "npm",
+    "package": "@floriscornel/teams-mcp@1.0.1",
+    "bin": "teams-mcp",
+    "args": [],
+    "evidence": "exact version and bin verified with npm registry"
+  },
+  {
+    "name": "ui8",
+    "status": "remote",
+    "config": {
+      "type": "remote",
+      "url": "https://mcp.ui8.net/mcp",
+      "disabled": true
+    },
+    "evidence": "configured locally; connection/auth not tested"
+  }
+]

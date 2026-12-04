@@ -1,22 +1,33 @@
 {
-  "name": "agent-toolbox",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Instala skills, plugins, MCPs e hooks para Claude Code, OpenCode e omp com um comando.",
+  "name": "@haimonvieira/agent-toolbox",
+  "version": "0.3.0",
+  "description": "Portable OpenCode V2 toolbox: skills, MCPs and plugins",
   "type": "module",
   "bin": {
     "agent-toolbox": "bin/agent-toolbox.mjs"
   },
   "files": [
     "bin/",
-    "scripts/",
-    "config/",
-    "inventory/",
-    "mine/",
-    "install.sh"
+    "lib/",
+    "catalogs/opencode-v2/",
+    "mine/incident-response/",
+    "mine/skills/acquire-codebase-knowledge/",
+    "docs/opencode-v2.md",
+    "NOTICE",
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haimonvieira/agent-toolbox.git"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "scripts": {
+    "test": "node --test tests/npm-toolbox.test.mjs"
+  }
 }
