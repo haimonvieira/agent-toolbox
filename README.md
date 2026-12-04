@@ -93,6 +93,7 @@ Nos exemplos, substitua `agent-toolbox` por `npx -y github:haimonvieira/agent-to
 | `agent-toolbox install --only tools --tool rtk` | Instala uma ferramenta |
 | `agent-toolbox install --only hooks` | Gera o hook RTK |
 | `agent-toolbox doctor` | Inventário e IDs de plugins globais |
+| `agent-toolbox locks` | Inspeciona bloqueios e staging de operações interrompidas, sem alterar arquivos |
 | `agent-toolbox list` | Catálogo, perfis e status |
 | `agent-toolbox update` | Atualiza apenas skills gerenciadas e intactas |
 | `agent-toolbox uninstall --yes` | Remove apenas skills gerenciadas e intactas |

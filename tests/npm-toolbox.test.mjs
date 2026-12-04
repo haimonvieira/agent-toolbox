@@ -370,3 +370,113 @@ test("native OpenCode configuration override blocks global plugin plan without e
  assert.ok(!((r.stderr+r.stdout).includes(canary)));
  assert.deepEqual(fs.readdirSync(f.home),["config"]);
 });
+
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import {operationResources,withOperationLocks,inspectLock,RecoveryRequired} from "../lib/core/operation-locks.mjs";
+
+async function heldOperation(t,f,parts){
+ const module=pathToFileURL(path.resolve("lib/core/operation-locks.mjs")).href;
+ const paths=pathToFileURL(path.resolve("lib/core/paths.mjs")).href;
+ const script='import {operationResources,withOperationLocks} from '+JSON.stringify(module)+';import {locations} from '+JSON.stringify(paths)+';const loc=locations({});withOperationLocks(operationResources(loc,'+JSON.stringify(parts)+',"install"),"install",loc,()=>{process.stdout.write("LOCKED\\n");Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,30000);});';
+ const child=spawn(process.execPath,["--input-type=module","-e",script],{env:f.env,stdio:["ignore","pipe","pipe"]});
+ const exited=once(child,"exit");
+ t.after(async()=>{if(child.exitCode===null&&child.signalCode===null){child.kill("SIGKILL");await exited;}});
+ await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(Error("Timed out waiting for lock fixture")),10000);
+  let data="";
+  child.stdout.on("data",buf=>{data+=buf;if(data.includes("LOCKED")){clearTimeout(timer);resolve();}});
+  child.once("error",e=>{clearTimeout(timer);reject(e);});
+  child.once("exit",()=>{clearTimeout(timer);reject(Error("Lock fixture exited early"));});
+ });
+ return {child,exited};
+}
+test("active process blocks another installer across selected resources; interruption is preserved",async t=>{
+ const f=fixture(t),loc=locations({},f.home,f.home,f.env);
+ const resources=operationResources(loc,["skills","mcps"],"install");
+ const holder=await heldOperation(t,f,["skills","mcps"]);
+ const original=resources.map(r=>fs.readFileSync(r.file,"utf8"));
+ for(const r of resources)assert.equal(inspectLock(r).state,"active");
+ const r=f.run("install","--skill","incident-response","--mcp","deepwiki");
+ assert.equal(r.status,1,r.stderr);assert.match(r.stderr,/operation lock exists \(active\)/);
+ assert.ok(!fs.existsSync(path.join(loc.skillDir,"incident-response")));
+ assert.ok(!fs.existsSync(path.join(f.config,"opencode.json")));
+ const m=f.run("install","--mcp","deepwiki");assert.equal(m.status,1,m.stderr);assert.match(m.stderr,/operation lock exists \(active\)/);
+ for(let i=0;i<resources.length;i++)assert.equal(fs.readFileSync(resources[i].file,"utf8"),original[i]);
+ const status=f.run("locks");assert.equal(status.status,0,status.stderr);assert.match(status.stdout,/skills: active/);
+ holder.child.kill("SIGKILL");await holder.exited;
+ for(const resource of resources)assert.equal(inspectLock(resource).state,"stale");
+ const after=f.run("locks");assert.equal(after.status,0,after.stderr);assert.match(after.stdout,/skills: stale/);
+ const blocked=f.run("install","--skill","incident-response");assert.equal(blocked.status,1);assert.match(blocked.stderr,/stale/);
+ for(let i=0;i<resources.length;i++)assert.equal(fs.readFileSync(resources[i].file,"utf8"),original[i]);
+ // Simulate explicit operator quarantine after the only fixture process has exited.
+ for(const resource of resources)fs.renameSync(resource.file,resource.file+".quarantine");
+ const success=f.run("install","--skill","incident-response");assert.equal(success.status,0,success.stderr);
+ assert.ok(fs.existsSync(path.join(loc.skillDir,"incident-response","SKILL.md")));
+ assert.ok(fs.existsSync(resources[0].file+".quarantine"));
+});
+test("foreign, legacy, malformed, and unprovable locks never become removable automatically",t=>{
+ const f=fixture(t),loc=locations({},f.home,f.home,f.env),r=operationResources(loc,["skills"],"install")[0];
+ fs.mkdirSync(loc.skillDir,{recursive:true});
+ for(const raw of ["","123\n","not json",JSON.stringify({version:1,pid:-1})]){
+  fs.writeFileSync(r.file,raw);
+  assert.equal(inspectLock(r).state,"unknown");
+  const status=f.run("locks");assert.equal(status.status,0);assert.match(status.stdout,/skills: unknown/);
+  assert.equal(f.run("install","--skill","incident-response").status,1);
+  assert.equal(fs.readFileSync(r.file,"utf8"),raw);
+ }
+ fs.unlinkSync(r.file);
+ withOperationLocks([r],"install",loc,()=>{
+  const record=JSON.parse(fs.readFileSync(r.file,"utf8"));
+  assert.equal(inspectLock(r,{identity:{...record,host:"another-host"},probe:()=>{throw Error("must not probe foreign PID");}}).state,"unknown");
+  const denied=Object.assign(Error("denied"),{code:"EPERM"});
+  assert.equal(inspectLock(r,{identity:record,probe:()=>{throw denied;}}).state,"unknown");
+  assert.equal(inspectLock(r).state,"active");
+ });
+ assert.ok(!fs.existsSync(r.file));
+});
+test("read-only lock inspection and dry-run never create lock directories",t=>{
+ const f=fixture(t);
+ const before=fs.readdirSync(f.home);
+ const r=f.run("locks");assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/skills: absent/);assert.match(r.stdout,/config: absent/);
+ const plan=f.run("install","--dry-run","--skill","incident-response","--mcp","deepwiki");assert.equal(plan.status,0,plan.stderr);
+ assert.deepEqual(fs.readdirSync(f.home),before);assert.deepEqual(fs.readdirSync(f.config),[]);
+});
+test("interrupted staging blocks mutations even if lock was manually moved",t=>{
+ const f=fixture(t),loc=locations({},f.home,f.home,f.env),stage=path.join(loc.skillDir,".toolbox-remove-interrupted","skill");
+ fs.mkdirSync(stage,{recursive:true});fs.writeFileSync(path.join(stage,"SKILL.md"),"preserve");
+ const info=f.run("locks");assert.equal(info.status,0);assert.match(info.stdout,/Pending artifact \(preserved\)/);
+ assert.equal(f.run("install","--skill","incident-response").status,1);
+ assert.equal(fs.readFileSync(path.join(stage,"SKILL.md"),"utf8"),"preserve");
+ const tmp=path.join(f.config,"opencode.json.agent-toolbox.tmp-123");fs.writeFileSync(tmp,"preserve config");
+ const r=f.run("install","--mcp","deepwiki");assert.equal(r.status,1);assert.match(r.stderr,/Interrupted operation artifacts/);
+ assert.equal(fs.readFileSync(tmp,"utf8"),"preserve config");
+});
+test("lock cleanup refuses to delete a replaced owner token",t=>{
+ const f=fixture(t),loc=locations({},f.home,f.home,f.env),r=operationResources(loc,["skills"],"install")[0];
+ let replacement;
+ assert.throws(()=>withOperationLocks([r],"install",loc,()=>{
+  replacement=JSON.parse(fs.readFileSync(r.file,"utf8"));replacement.id="00000000-0000-0000-0000-000000000000";
+  fs.writeFileSync(r.file,JSON.stringify(replacement));
+ }),RecoveryRequired);
+ assert.deepEqual(JSON.parse(fs.readFileSync(r.file,"utf8")),replacement);
+});
+test("failed recovery preserves original staging and guard rather than destroying backup",t=>{
+ const f=fixture(t),loc=locations({},f.home,f.home,f.env);
+ const install=f.run("install","--skill","incident-response");assert.equal(install.status,0,install.stderr);
+ const dst=path.join(loc.skillDir,"incident-response"),original=fs.readFileSync(path.join(dst,"SKILL.md"),"utf8");
+ const trap=path.join(f.home,"fail-rollback.mjs");
+ fs.writeFileSync(trap,[
+  'import fs from "node:fs";import path from "node:path";import {syncBuiltinESMExports} from "node:module";',
+  'const real=fs.renameSync;',
+  'fs.renameSync=(from,to)=>{if(path.basename(to)===".agent-toolbox-lock.json"){fs.mkdirSync(process.env.AT004_DST);fs.writeFileSync(path.join(process.env.AT004_DST,"user.txt"),"external data");throw Error("Injected write failure");}return real(from,to);};',
+  'syncBuiltinESMExports();'
+ ].join("\n"));
+ const run=spawnSync(process.execPath,["--import",pathToFileURL(trap).href,cli,"uninstall","--yes","--skill","incident-response"],{env:{...f.env,AT004_DST:dst},encoding:"utf8",timeout:30000});
+ assert.equal(run.status,1,run.stdout+"\n"+run.stderr);assert.match(run.stderr,/recovery required/);
+ assert.equal(fs.readFileSync(path.join(dst,"user.txt"),"utf8"),"external data");
+ const stage=fs.readdirSync(loc.skillDir).find(n=>n.startsWith(".toolbox-remove-"));
+ assert.ok(stage);assert.equal(fs.readFileSync(path.join(loc.skillDir,stage,"skill","SKILL.md"),"utf8"),original);
+ assert.ok(fs.existsSync(path.join(loc.skillDir,".agent-toolbox-operation.lock")));
+ const info=f.run("locks");assert.match(info.stdout,/Pending artifact \(preserved\)/);
+});

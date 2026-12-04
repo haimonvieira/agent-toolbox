@@ -54,3 +54,10 @@ local-state/*.tmp
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Agent Toolbox transient operation state (never commit local lock metadata)
+.agent-toolbox-operation.lock
+.agent-toolbox-*-operation.lock
+.agent-toolbox-lock.json.tmp-*
+.toolbox-*/
+opencode.json*.agent-toolbox.*

@@ -135,3 +135,40 @@ A matriz de CI executa testes do instalador em ubuntu-latest, macos-latest e win
 ## 6. Segurança
 
 A instalação não importa tokens. Novos MCPs começam desabilitados; configure OAuth ou variáveis de ambiente e ative individualmente. Os plugins têm código executável e são instalados apenas quando a categoria é selecionada. Revise fontes de terceiros antes de usar. A CLI não altera políticas de execução, não executa scripts internos de skills e não usa privilégio administrativo. Backups de configuração podem conter credenciais preexistentes; não publique esses arquivos.
+
+
+## Diagnóstico de bloqueios e recuperação básica (0.4.1)
+
+Use `agent-toolbox locks` para inspecionar, sem instalar ou modificar arquivos. Repita as opções de escopo e destino da operação original (por exemplo, `agent-toolbox locks --scope project --project-dir ./meu-projeto`). `doctor` também exibe o estado dos bloqueios.
+
+| Estado | Significado |
+| --- | --- |
+| absent | Nenhum arquivo de bloqueio encontrado |
+| active | O PID registrado está presente no mesmo contexto de execução; não remova o lock |
+| stale | O PID registrado não está presente; recuperação manual obrigatória |
+| unknown | Identidade diferente, permissão insuficiente, formato antigo/incompleto ou caminho inseguro; não remova automaticamente |
+
+O bloqueio de skills fica no diretório selecionado; o bloqueio de configuração fica na raiz do projeto ou na configuração global; os bloqueios de ferramentas e dados MCP serializam as operações globais relacionadas. A aquisição usa criação exclusiva de arquivos e ordem determinística. A operação valida novamente os destinos depois de adquirir todos os bloqueios. Dry-run e locks não adquirem bloqueios. O relatório lista os quatro recursos relevantes para inspeção, mesmo quando nem todos são necessários para a operação selecionada.
+
+Cada registro contém UUID, PID, hostname, plataforma, horário e, quando disponíveis no Linux, identidade de boot e namespace de PID. Reutilização de PID é tratada conservadoramente como ativa. Um lock antigo que contém apenas um PID é desconhecido. Nenhum estado autoriza remoção automática por idade.
+
+### Recuperação manual
+
+1. Interrompa novas operações Toolbox para os recursos afetados. Confirme que o processo original, subprocessos de npm/Git/uv/OpenCode e qualquer operação em outra máquina terminaram. Um PID ausente não comprova o término de subprocessos.
+2. Use `locks` com o escopo original. Não altere bloqueios ativos ou desconhecidos. Para um lock desconhecido, procure a máquina/processo responsável antes de qualquer intervenção manual.
+3. Faça cópia privada dos arquivos afetados e do registro `.agent-toolbox-lock.json`, se houver. Inspecione staging `.toolbox-*`, arquivos temporários de configuração e o registro de propriedade. Não copie credenciais ou backups para o Git.
+4. Restaure somente arquivos cuja origem e conteúdo foram verificados; não substitua arquivos externos que surgiram após a interrupção. Se houver divergência, preserve ambos e solicite revisão manual. Não apague a única cópia de uma skill.
+5. Somente após comprovar que nenhuma operação continua ativa e reconciliar o estado, mova os bloqueios abandonados e os artefatos temporários resolvidos para uma pasta privada de quarentena fora dos destinos gerenciados. Não remova o registro permanente de propriedade.
+6. Execute `locks` novamente e depois `install --dry-run` com a seleção original. O dry-run recusa staging pendente mesmo quando o arquivo de bloqueio não existe. Só aplique depois de revisar o plano.
+
+Em projetos versionados, não faça commit de arquivos de bloqueio, backups ou staging. Adicione ao ignore local ou ao .gitignore apropriado os padrões abaixo, sem ignorar o registro permanente de propriedade por acidente.
+
+```gitignore
+.agent-toolbox-*-operation.lock
+.agent-toolbox-operation.lock
+.agent-toolbox-lock.json.tmp-*
+.toolbox-*/
+opencode.json*.agent-toolbox.*
+```
+
+**Limites:** bloqueios são cooperativos, entre processos Toolbox com os mesmos destinos e identidade local. Não são um lock de sistema operacional para todos os editores, não garantem atomicidade em volumes remotos, não impedem troca hostil de arquivos por outro processo e não revertem instaladores externos. Em caso de falha de compensação, a CLI preserva staging e bloqueios para revisão. Um journal transacional completo e rollback de ferramentas externas permanecem no roadmap.
