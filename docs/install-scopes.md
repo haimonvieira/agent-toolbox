@@ -64,6 +64,18 @@ npx.cmd -y github:haimonvieira/agent-toolbox install --scope custom --skills-dir
 
 O caminho é adicionado ao array skills da configuração global V2, preservando outras entradas. O escopo custom permite apenas skills; a descoberta por outros agentes não é automática. A versão anterior não tinha essa seleção.
 
+### Descoberta e proteção dos diretórios
+
+O Toolbox distingue a configuração efetiva descoberta pelo OpenCode do arquivo que pode alterar no escopo selecionado. O OpenCode V2 combina configurações de diretórios ancestrais: primeiro os arquivos diretos, do mais distante ao mais próximo, depois os arquivos em .opencode. O Toolbox não modifica configurações de ancestrais ao instalar em um projeto. Se existirem vários arquivos de configuração na raiz escolhida e em sua pasta .opencode, a operação é recusada por segurança; não é feita uma fusão automática.
+
+Os caminhos do HOME, das bases XDG e da raiz escolhida são resolvidos para suas identidades reais. XDG_CONFIG_HOME e XDG_DATA_HOME devem ser caminhos absolutos. A CLI recusa links simbólicos/junções dentro de destinos gerenciados, arquivos de configuração não regulares, aliases de HOME/raiz como projeto ou destino de skills, e escapes da raiz selecionada. Para usar uma pasta de skills apontada por link, selecione seu caminho real explicitamente. Isso evita redirecionamentos já presentes; concorrência hostil e alterações simultâneas de diretório ainda exigem mecanismos adicionais (AT-004 e journal futuro).
+
+A descoberta local de skills inclui fontes de ancestrais e caminhos explícitos das configurações locais acessíveis. Caminhos relativos são interpretados a partir do diretório de trabalho escolhido; URLs de catálogos e referências a variáveis não são resolvidas pela auditoria local. A descoberta é informativa: não comprova que o OpenCode carregou a skill, nem representa integralmente políticas gerenciadas pelo sistema ou todos os mecanismos do host. Nenhuma configuração de sistema ou credencial é alterada.
+
+Evidência da AT-002: OpenCode v2.4.1, em HOME e projeto temporários, confirmou as bases XDG com `opencode debug paths` e a ordem dos documentos com `opencode debug config --standalone`. O modo standalone evita depender do serviço pessoal ativo. A matriz CI testa os caminhos nos sistemas declarados; WSL não foi executado nesta máquina.
+
+Referência oficial: https://opencode.ai/docs/config/ e https://opencode.ai/docs/skills/.
+
 ## 3. Perfis e filtros
 
 | Perfil | Comportamento padrão global | Skills |

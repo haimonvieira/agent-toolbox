@@ -7,7 +7,7 @@ import {spawnSync} from "node:child_process";
 import {parse} from "jsonc-parser";
 const cli=path.resolve("bin/agent-toolbox.mjs");
 function fixture(t){
- const home=fs.mkdtempSync(path.join(os.tmpdir(),"toolbox-test-"));
+ const home=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),"toolbox-test-")));
  t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
  const config=path.join(home,"config","opencode");
  fs.mkdirSync(config,{recursive:true});
@@ -155,4 +155,99 @@ test("all profile skill names belong to the catalog",()=>{
  const names=new Set(JSON.parse(fs.readFileSync(path.join(base,"skills.json"))).map(s=>s.name));
  const profiles=JSON.parse(fs.readFileSync(path.join(base,"profiles.json")));
  for(const p of Object.values(profiles))if(Array.isArray(p.skills))for(const n of p.skills)assert.ok(names.has(n),n);
+});
+
+import {locations,isWithin,assertScopedPath} from "../lib/core/paths.mjs";
+import {discoverConfigSources,writableConfigFile,discoverSkillRoots,configuredLocalRoots} from "../lib/adapters/opencode-v2-config.mjs";
+
+test("scope resolution uses injected XDG paths, preserves cwd and canonical project",t=>{
+ const f=fixture(t),project=path.join(f.home,"Projeto com espaço e ação");fs.mkdirSync(project);
+ const env={XDG_CONFIG_HOME:path.join(f.home,"config"),XDG_DATA_HOME:path.join(f.home,"dados")};
+ const loc=locations({"--scope":"project","--project-dir":"."},f.home,project,env);
+ assert.equal(loc.projectDir,fs.realpathSync(project));
+ assert.equal(loc.skillDir,path.join(loc.projectDir,".agents","skills"));
+ assert.equal(loc.configDir,path.join(loc.projectDir,".opencode"));
+ const global=locations({"--target":"opencode"},f.home,project,env);
+ assert.equal(global.skillDir,path.join(fs.realpathSync(f.home),"config","opencode","skills"));
+ assert.equal(global.dataDir,path.join(fs.realpathSync(f.home),"dados","agent-toolbox"));
+ assert.throws(()=>locations({},f.home,project,{XDG_CONFIG_HOME:"relative"}),/absolute/);
+ assert.throws(()=>locations({"--scope":"project","--project-dir":f.home},f.home,project,env),/not home/);
+ assert.throws(()=>locations({"--scope":"project","--project-dir":path.parse(project).root},f.home,project,env),/not home/);
+});
+test("Windows path containment rejects sibling, different drive and UNC escape",()=>{
+ const p=path.win32;
+ assert.ok(isWithin("C:\\Users\\Alice\\Proj","c:\\users\\alice\\proj\\.agents\\skills",p));
+ assert.ok(!isWithin("C:\\Users\\Alice\\Proj","C:\\Users\\Alice\\ProjectOther",p));
+ assert.ok(!isWithin("C:\\Users\\Alice\\Proj","D:\\data",p));
+ assert.ok(!isWithin("\\\\host\\share\\proj","\\\\host\\other\\proj",p));
+ assert.ok(isWithin("/home/a/project","/home/a/project/.agents",path.posix));
+ assert.ok(!isWithin("/home/a/project","/home/a/project2",path.posix));
+});
+test("V2 discovery orders direct configs before .opencode configs, writer remains local",t=>{
+ const f=fixture(t),parent=path.join(f.home,"parent"),project=path.join(parent,"child");
+ fs.mkdirSync(path.join(project,".opencode"),{recursive:true});fs.mkdirSync(path.join(parent,".opencode"));
+ const env={XDG_CONFIG_HOME:path.join(f.home,"config")};
+ const loc=locations({"--scope":"project","--project-dir":project},f.home,project,env);
+ const global=path.join(loc.globalConfig,"opencode.json"),pr=path.join(loc.projectDir,"opencode.json"),pa=path.join(path.dirname(loc.projectDir),"opencode.json"),dot=path.join(path.dirname(loc.projectDir),".opencode","opencode.jsonc");
+ for(const f of [global,pr,pa,dot])fs.writeFileSync(f,"{}");
+ const ordered=discoverConfigSources(loc).filter(f=>[global,pr,pa,dot].includes(f));
+ assert.deepEqual(ordered,[global,pa,pr,dot]);
+ assert.equal(writableConfigFile(loc),pr);
+ fs.writeFileSync(path.join(loc.configDir,"opencode.jsonc"),"{}");
+ assert.throws(()=>writableConfigFile(loc),/Multiple/);
+ fs.unlinkSync(pr);fs.unlinkSync(path.join(loc.configDir,"opencode.jsonc"));
+ assert.equal(writableConfigFile(loc),path.join(loc.configDir,"opencode.json"));
+ const r=f.run("install","--scope","project","--project-dir",project,"--mcp","deepwiki");
+ assert.equal(r.status,0,r.stderr);
+ assert.equal(fs.readFileSync(pa,"utf8"),"{}");assert.equal(fs.readFileSync(dot,"utf8"),"{}");assert.equal(fs.readFileSync(global,"utf8"),"{}");
+});
+test("explicit skill roots resolve relative to active cwd and ignore remote catalogs",t=>{
+ const f=fixture(t),project=path.join(f.home,"project");fs.mkdirSync(project);
+ const loc=locations({"--scope":"project","--project-dir":project},f.home,project,{XDG_CONFIG_HOME:path.join(f.home,"config")});
+ fs.writeFileSync(path.join(loc.globalConfig,"opencode.json"),JSON.stringify({skills:["~/extra skills","./relative","https://example.invalid/catalog","{env:SOME_PATH}"]}));
+ fs.writeFileSync(path.join(loc.projectDir,"opencode.json"),JSON.stringify({skills:["./project skills"]}));
+ const r=discoverSkillRoots(loc);
+ assert.ok(r.includes(path.join(loc.home,"extra skills")));assert.ok(r.includes(path.join(loc.projectDir,"relative")));
+ assert.ok(r.includes(path.join(loc.projectDir,"project skills")));
+ assert.ok(!r.some(x=>x.includes("example.invalid")||x.includes("{env:")));
+ assert.deepEqual(configuredLocalRoots(["~/x","./y","https://host"],"C:\\Users\\a","D:\\Project",path.win32),["C:\\Users\\a\\x","D:\\Project\\y"]);
+});
+test("project symlinks and Windows junctions cannot redirect skills or configs",t=>{
+ const f=fixture(t),project=path.join(f.home,"project"),outside=path.join(f.home,"outside");
+ fs.mkdirSync(project);fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,"canary"),"intact");
+ const loc=locations({"--scope":"project","--project-dir":project},f.home,project,{XDG_CONFIG_HOME:path.join(f.home,"config")});
+ const link=(from,to)=>fs.symlinkSync(from,to,process.platform==="win32"?"junction":"dir");
+ link(outside,path.join(project,".agents"));
+ assert.throws(()=>assertScopedPath(loc.skillAnchor,loc.skillDir),/Symlink|junction/);
+ const r=f.run("install","--scope","project","--project-dir",project,"--skill","incident-response");
+ assert.equal(r.status,1,r.stderr);assert.deepEqual(fs.readdirSync(outside),["canary"]);
+ link(outside,path.join(project,".opencode"));
+ const c=f.run("install","--scope","project","--project-dir",project,"--mcp","deepwiki");
+ assert.equal(c.status,1,c.stderr);assert.deepEqual(fs.readdirSync(outside),["canary"]);
+});
+test("global skill store and MCP data folder cannot follow redirected descendants",t=>{
+ const f=fixture(t),outside=path.join(f.home,"outside");fs.mkdirSync(outside);
+ fs.symlinkSync(outside,path.join(f.home,".agents"),process.platform==="win32"?"junction":"dir");
+ const r=f.run("install","--skill","incident-response");
+ assert.equal(r.status,1,r.stderr);assert.deepEqual(fs.readdirSync(outside),[]);
+ const data=path.join(f.home,"data");fs.mkdirSync(data);
+ fs.symlinkSync(outside,path.join(data,"agent-toolbox"),process.platform==="win32"?"junction":"dir");
+ const m=f.run("install","--mcp","insomnia");
+ assert.equal(m.status,1,m.stderr);assert.deepEqual(fs.readdirSync(outside),[]);
+});
+test("custom alias to home is rejected and config directories are not files",t=>{
+ const f=fixture(t),alias=path.join(f.home,"alias");
+ fs.symlinkSync(f.home,alias,process.platform==="win32"?"junction":"dir");
+ const r=f.run("install","--scope","custom","--skills-dir",alias,"--skill","incident-response");
+ assert.equal(r.status,1,r.stderr);
+ fs.mkdirSync(path.join(f.config,"opencode.json"));
+ const c=f.run("install","--mcp","deepwiki");
+ assert.equal(c.status,1,c.stderr);
+});
+test("dangling config link is not treated as a missing file on POSIX",t=>{
+ if(process.platform==="win32"){t.skip("file symlink needs privilege; junction cases tested separately");return;}
+ const f=fixture(t),file=path.join(f.config,"opencode.json"),outside=path.join(f.home,"missing.json");
+ fs.symlinkSync(outside,file);
+ const r=f.run("install","--mcp","deepwiki");
+ assert.equal(r.status,1,r.stderr);assert.ok(fs.lstatSync(file).isSymbolicLink());assert.ok(!fs.existsSync(outside));
 });
