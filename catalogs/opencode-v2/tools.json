@@ -26,6 +26,10 @@
       "darwin-arm64": {
         "file": "rtk-aarch64-apple-darwin.tar.gz",
         "sha256": "f815ede4d19294150fb4d5cd6be337a2007ac621b8d3f669f5c9dce7996ef134"
+      },
+      "win32-x64": {
+        "file": "rtk-x86_64-pc-windows-msvc.zip",
+        "sha256": "350863b6a2ad31f6a359b4ce63a644e3fe859be6fd070dd0ea971b2bd4c0b971"
       }
     },
     "evidence": "Exact published release assets and SHA256 from GitHub"

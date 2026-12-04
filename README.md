@@ -4,7 +4,7 @@ Ambiente de agentes de IA reproduzível com um comando, priorizando **OpenCode V
 
 ## Instalação rápida
 
-Requisitos: Node.js 20+, npm e Git. Linux/macOS (Linux testado). Para RTK: curl e tar. Para ferramentas Python: uv ou pipx conforme a ferramenta.
+Requisitos: Node.js 20+, npm e Git. Linux, macOS e Windows (compatibilidade por componente; Linux testado localmente). Para RTK: curl e tar. Para ferramentas Python: uv ou pipx conforme a ferramenta.
 
 ```bash
 npx -y github:haimonvieira/agent-toolbox install
@@ -24,7 +24,23 @@ cd agent-toolbox
 bash install.sh
 ```
 
-O nome npm escolhido é `@haimonvieira/agent-toolbox` (o nome sem escopo já está ocupado). **A versão 0.3.0 ainda não foi publicada no npm.** Após a publicação, use `npx -y @haimonvieira/agent-toolbox install` ou instale a CLI globalmente e execute `agent-toolbox install`. Nenhum postinstall oculto altera a configuração.
+O nome npm escolhido é `@haimonvieira/agent-toolbox` (o nome sem escopo já está ocupado). **A versão 0.4.0 ainda não foi publicada no npm.** Após a publicação, use `npx -y @haimonvieira/agent-toolbox install` ou instale a CLI globalmente e execute `agent-toolbox install`. Nenhum postinstall oculto altera a configuração.
+
+## Escolha onde instalar
+
+A versão 0.4.0 abre um assistente no terminal quando chamada sem opções. Escolha instalação global, por projeto ou em uma pasta personalizada, destino das skills, perfil e componentes. O padrão global agora é `~/.agents/skills/` (compartilhado entre agentes compatíveis).
+
+| Destino | Comando (prefixo: npx -y github:haimonvieira/agent-toolbox) |
+|---|---|
+| Global compartilhado | install --scope global --target shared --yes |
+| Global exclusivo OpenCode | install --scope global --target opencode --only skills |
+| Claude Code | install --target claude-code --only skills |
+| Projeto | install --scope project --profile development |
+| Pasta personalizada | install --scope custom --skills-dir "CAMINHO" --profile design |
+
+Perfis: full, minimal, development, design e security. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
+
+Leia o [guia de escopos, Windows/macOS/Linux e manutenção](docs/install-scopes.md) antes de instalar. O instalador não requer permissão de administrador nem configura todos os usuários da máquina.
 
 ## O que é instalado
 
@@ -71,13 +87,15 @@ Nos exemplos, substitua `agent-toolbox` por `npx -y github:haimonvieira/agent-to
 | `agent-toolbox install` | Instala ferramentas e categorias suportadas |
 | `agent-toolbox install --dry-run` | Mostra o plano sem escrever ou baixar |
 | `agent-toolbox install --only skills,mcps` | Seleciona categorias |
-| `agent-toolbox install --only skills --skill skill-creator` | Instala uma skill |
+| `agent-toolbox install --only skills --skill skill-creator` | Instala uma ou várias skills (separadas por vírgula) |
 | `agent-toolbox install --only plugins --plugin opencode-mem` | Instala um plugin |
 | `agent-toolbox install --only mcps --mcp graphify` | Registra um MCP |
 | `agent-toolbox install --only tools --tool rtk` | Instala uma ferramenta |
 | `agent-toolbox install --only hooks` | Gera o hook RTK |
 | `agent-toolbox doctor` | Inventário e IDs de plugins globais |
-| `agent-toolbox list` | Catálogo e status |
+| `agent-toolbox list` | Catálogo, perfis e status |
+| `agent-toolbox update` | Atualiza apenas skills gerenciadas e intactas |
+| `agent-toolbox uninstall --yes` | Remove apenas skills gerenciadas e intactas |
 
 ## Segurança e manutenção
 
@@ -87,4 +105,4 @@ O instalador preserva entradas existentes, aceita JSONC, faz backup antes de alt
 - [Catálogos por categoria](catalogs/opencode-v2/README.md)
 - [Documentação histórica](LEGACY.md)
 
-Validação local: `npm ci --ignore-scripts && npm test && npm pack --dry-run`. O CI executa os testes npm e a auditoria histórica. A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.
+Validação local: `npm ci --ignore-scripts && npm test && npm pack --dry-run`. O CI executa os testes npm em Linux, macOS e Windows e a auditoria histórica no Linux. A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.

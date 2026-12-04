@@ -1,0 +1,115 @@
+# Instalação e escopos do Agent Toolbox 0.4.0
+
+O Agent Toolbox usa os diretórios reconhecidos pelo OpenCode V2. Veja a [documentação de skills](https://opencode.ai/docs/skills/), [configuração](https://opencode.ai/docs/config/) e [plugins](https://opencode.ai/docs/plugins/).
+
+## 1. Assistente interativo
+
+Execute em um terminal:
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install
+```
+
+O assistente permite escolher escopo, destino, perfil, categorias e skills individuais. Confira os caminhos e confirme antes de instalar. O assistente detecta o sistema operacional e arquitetura automaticamente. Em automações sem terminal ou com parâmetros explícitos, não abre perguntas; use `--yes` para pular o assistente. `--dry-run` nunca instala nem escreve arquivos.
+
+## 2. Escolha do destino
+
+| Escopo e alvo | Linux/macOS | Windows nativo |
+|---|---|---|
+| Global shared (padrão) | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` |
+| Global OpenCode | `~/.config/opencode/skills/` | `%USERPROFILE%\.config\opencode\skills\` |
+| Global Claude Code | `~/.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
+| Projeto shared | `.agents/skills/` | `.agents\skills\` |
+| Projeto OpenCode | `.opencode/skills/` | `.opencode\skills\` |
+| Projeto Claude Code | `.claude/skills/` | `.claude\skills\` |
+| Custom | Caminho informado | Caminho informado |
+
+A configuração global respeita XDG_CONFIG_HOME quando definido; caso contrário usa ~/.config/opencode. Os caminhos do usuário são resolvidos por Node.js, sem codificar nome de usuário ou letra de unidade. O escopo global significa **somente o usuário atual**, não todos os usuários da máquina. Não exige administrador por padrão.
+
+O destino compartilhado é lido pelo OpenCode e por agentes compatíveis com .agents/skills (confirme o suporte do seu agente). O alvo Claude Code instala somente skills; não instala o Claude Code nem configura seus MCPs. Não há adaptador dedicado a outros agentes nesta versão.
+
+### Global compartilhado, não interativo
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --scope global --target shared --yes
+```
+
+### Apenas um projeto
+
+Execute na raiz do projeto ou use --project-dir com um caminho existente.
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --scope project --target shared --profile development
+```
+
+Por padrão, o escopo project instala somente skills. Não altera configuração global. Para solicitar também MCPs remotos e plugins registrados no projeto:
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --scope project --only skills,mcps,plugins --profile minimal
+```
+
+O Toolbox reutiliza opencode.json(c) existente na raiz ou em .opencode; sem arquivo, cria .opencode/opencode.json. Se houver múltiplos arquivos nesse escopo, recusa a alteração. Os plugins são declarados no array V2 plugins e o OpenCode resolve os pacotes na inicialização. Os MCPs locais que dependem de executáveis ou caminhos específicos da máquina ficam manuais nesse escopo. Não grava caminhos de binários pessoais no Git. Ferramentas executáveis não podem ser instaladas pelo escopo project; use global separadamente. Hooks RTK podem ser solicitados em .opencode/plugins, mas a execução precisa ser testada no projeto.
+
+### Diretório personalizado
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --scope custom --skills-dir "/caminho/minhas-skills" --profile design
+```
+
+No PowerShell, exemplo:
+
+```powershell
+npx.cmd -y github:haimonvieira/agent-toolbox install --scope custom --skills-dir "D:\Minhas Skills" --profile design
+```
+
+O caminho é adicionado ao array skills da configuração global V2, preservando outras entradas. O escopo custom permite apenas skills; a descoberta por outros agentes não é automática. A versão anterior não tinha essa seleção.
+
+## 3. Perfis e filtros
+
+| Perfil | Comportamento padrão global | Skills |
+|---|---|---|
+| full | Todas as categorias | Todo o catálogo |
+| minimal | Ferramentas e skills | 6 essenciais |
+| development | Skills | Desenvolvimento, testes e Git |
+| design | Skills | UI/UX, acessibilidade, Figma e frontend |
+| security | Skills | Auditoria, Semgrep, incidentes e LGPD (manual) |
+
+Consulte [profiles.json](../catalogs/opencode-v2/profiles.json) para a lista exata. --only substitui as categorias do perfil, e --skill substitui a seleção de skills. Os filtros individuais selecionam a respectiva categoria quando --only não foi informado.
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --skill skill-creator,find-skills
+npx -y github:haimonvieira/agent-toolbox install --only plugins --plugin opencode-mem
+npx -y github:haimonvieira/agent-toolbox install --profile security --dry-run
+```
+
+## 4. Atualizar, remover e verificar
+
+Um arquivo oculto .agent-toolbox-lock.json é mantido no diretório escolhido. Ele registra as skills realmente instaladas pelo Toolbox, origem, commit, versão do Toolbox e hash SHA-256 do conteúdo. Um bloqueio exclusivo evita dois processos Toolbox alterarem o mesmo diretório simultaneamente. Skills preexistentes não são adotadas, sobrescritas ou removidas. Cópias em outros escopos são avisadas, mas não impedem uma instalação explícita no destino escolhido.
+
+```bash
+npx -y github:haimonvieira/agent-toolbox doctor --scope global --target shared
+npx -y github:haimonvieira/agent-toolbox update --scope project --target shared
+npx -y github:haimonvieira/agent-toolbox uninstall --scope global --target shared --skill incident-response --dry-run
+npx -y github:haimonvieira/agent-toolbox uninstall --scope global --target shared --skill incident-response --yes
+```
+
+Update usa o catálogo da versão executada, não busca versões flutuantes. Só atualiza skills gerenciadas e intactas. Uninstall só remove skills gerenciadas cujo conteúdo continua igual ao hash gravado, mediante confirmação ou --yes. Não remove executáveis, plugins, MCPs, hooks, backups, credenciais, configurações nem o diretório custom do array skills. Esses componentes continuam com manutenção manual. Instalações da v0.3.0 não possuem registro e não são adotadas automaticamente.
+
+## 5. Suporte por sistema operacional
+
+| Componente | Linux | macOS | Windows nativo |
+|---|---|---|---|
+| Destinos e skills | Testado localmente | CI previsto | CI previsto |
+| Configuração JSON/JSONC, MCP remoto, perfis e lock | Testado localmente | CI previsto | CI previsto |
+| OpenCode via npm | Suportado; instalação prévia preservada | Caminho implementado | Caminho npm implementado sem chamar .cmd por shell |
+| Plugins globais | Testado individualmente na 0.3.0 | Integração implementada | Integração implementada, ainda sem teste completo |
+| MCPs npm locais | Testado na 0.3.0 | Integração implementada | Entrada JS resolvida pelo manifesto npm; sem teste completo |
+| RTK | SHA-256 e execução x64 testados | Assets x64/arm64 fixados | Asset x64 fixado; arm64 manual |
+| Hook RTK | Gerador oficial testado | Integração implementada | Manual |
+| Semgrep | Instalação por uv | Integração implementada | Manual se executável ausente |
+
+A matriz de CI executa testes do instalador em ubuntu-latest, macos-latest e windows-latest. Isso não garante que todos os servidores e plugins terceiros funcionam em todos os sistemas. Linux é o ambiente de teste real do conjunto de ferramentas. No Windows, execute npx.cmd no PowerShell se houver restrição de scripts; WSL2 é alternativa para ferramentas que não tenham binário nativo e usa o HOME Linux separado. Para RTK, adicione ~/.local/bin ao PATH (no Windows, %USERPROFILE%\.local\bin). Instale uv/pipx quando necessário.
+
+## 6. Segurança
+
+A instalação não importa tokens. Novos MCPs começam desabilitados; configure OAuth ou variáveis de ambiente e ative individualmente. Os plugins têm código executável e são instalados apenas quando a categoria é selecionada. Revise fontes de terceiros antes de usar. A CLI não altera políticas de execução, não executa scripts internos de skills e não usa privilégio administrativo. Backups de configuração podem conter credenciais preexistentes; não publique esses arquivos.

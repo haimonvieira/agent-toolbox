@@ -1,0 +1,90 @@
+{
+  "full": {
+    "categories": [
+      "tools",
+      "skills",
+      "mcps",
+      "plugins",
+      "hooks"
+    ],
+    "skills": "all"
+  },
+  "minimal": {
+    "categories": [
+      "tools",
+      "skills"
+    ],
+    "skills": [
+      "find-skills",
+      "skill-creator",
+      "systematic-debugging",
+      "verification-before-completion",
+      "writing-plans",
+      "code-review"
+    ]
+  },
+  "development": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "brainstorming",
+      "code-review",
+      "codebase-design",
+      "acquire-codebase-knowledge",
+      "implement",
+      "writing-plans",
+      "executing-plans",
+      "systematic-debugging",
+      "test-driven-development",
+      "tdd",
+      "verification-before-completion",
+      "git-workflow-and-versioning",
+      "using-git-worktrees",
+      "frontend-ui-engineering",
+      "ci-cd-and-automation",
+      "writing-for-agents"
+    ]
+  },
+  "design": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "impeccable",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "accessibility-audit",
+      "ux-research",
+      "design-critique",
+      "interaction-design",
+      "design-engineering",
+      "agentic-design",
+      "make-interfaces-feel-better",
+      "figma-use",
+      "figma-design-to-code",
+      "shadcn",
+      "ui-verification",
+      "review-animations",
+      "awwwards-inspiration",
+      "audit-reference-originality"
+    ]
+  },
+  "security": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "agentic-actions-auditor",
+      "ci-cd-security",
+      "security-review",
+      "semgrep",
+      "semgrep-rule-creator",
+      "semgrep-rule-variant-creator",
+      "zeroize-audit",
+      "incident-response",
+      "lgpd-code-review",
+      "verification-before-completion"
+    ]
+  }
+}

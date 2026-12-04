@@ -1,6 +1,6 @@
 # Agent Toolbox para OpenCode V2
 
-Base verificada em 04/12/2026: OpenCode 2.4.1, Node >=20, Linux/macOS (testes reais em Linux). O Toolbox é um instalador explícito: instalar apenas o pacote npm não altera o ambiente do agente.
+Base verificada em 04/12/2026: OpenCode 2.4.1, Node >=20, Linux/macOS/Windows (suporte por componente; testes reais em Linux). O Toolbox é um instalador explícito: instalar apenas o pacote npm não altera o ambiente do agente.
 
 ## Instalar
 
@@ -14,7 +14,7 @@ bash install.sh
 Ou, após criar o pacote com npm pack --pack-destination dist:
 
 ~~~bash
-npx -y ./dist/haimonvieira-agent-toolbox-0.3.0.tgz install
+npx -y ./dist/haimonvieira-agent-toolbox-0.4.0.tgz install
 ~~~
 
 Instalação diretamente do GitHub:
@@ -30,6 +30,10 @@ npx -y @haimonvieira/agent-toolbox install
 ~~~
 
 Alternativa para manter a CLI global: npm install -g @haimonvieira/agent-toolbox, seguida de agent-toolbox install. Não há postinstall oculto.
+
+## Escopo e destino
+
+Na v0.4.0 o padrão global das skills é ~/.agents/skills. O usuário escolhe escopo, alvo e perfil no assistente ou via flags. Consulte [Instalação por escopo e plataformas](install-scopes.md) para todos os comandos, limites e lifecycle de skills.
 
 ## Comandos disponíveis
 

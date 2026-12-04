@@ -242,3 +242,7 @@ Referência de instalação e evidências. Consulte o [guia](../../docs/opencode
 | graphify.js | review | Registered in global V2 listing; local Graphify hook overlaps with the npm plugin. Keep manual to avoid duplicate interception. |
 | lgpd-code-review.js | review | Registered in global V2 listing; hardcoded machine path and private skill dependency. Requires authorized source and portability review. |
 | rtk.ts | generated | Local / ver documentação |
+
+## Perfis
+
+[profiles.json](profiles.json) define full, minimal, development, design e security. Consulte [escopos e perfis](../../docs/install-scopes.md).

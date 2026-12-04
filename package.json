@@ -1,6 +1,6 @@
 {
   "name": "@haimonvieira/agent-toolbox",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Portable OpenCode V2 toolbox: skills, MCPs and plugins",
   "type": "module",
   "bin": {
@@ -14,7 +14,8 @@
     "mine/skills/acquire-codebase-knowledge/",
     "docs/opencode-v2.md",
     "NOTICE",
-    "LICENSE"
+    "LICENSE",
+    "docs/install-scopes.md"
   ],
   "engines": {
     "node": ">=20"
