@@ -19,13 +19,17 @@
     "catalogs/opencode-v2/skills.json",
     "catalogs/opencode-v2/tools.json",
     "docs/catalog-v1.md",
+    "docs/environment-state.md",
     "docs/install-scopes.md",
     "docs/opencode-v2.md",
     "lib/adapters/opencode-v2-config.mjs",
     "lib/core/catalog.mjs",
+    "lib/core/environment-docs.mjs",
     "lib/core/operation-locks.mjs",
     "lib/core/paths.mjs",
     "lib/core/preflight.mjs",
+    "lib/core/skill-fingerprint.mjs",
+    "lib/core/state-migration.mjs",
     "lib/install-options.mjs",
     "lib/opencode-v2.mjs",
     "mine/incident-response/SKILL.md",
@@ -44,7 +48,10 @@
     "mine/skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
     "mine/skills/acquire-codebase-knowledge/references/stack-detection.md",
     "mine/skills/acquire-codebase-knowledge/scripts/scan.py",
-    "schemas/catalog-v1.schema.json"
+    "schemas/catalog-v1.schema.json",
+    "schemas/lock-v1.schema.json",
+    "schemas/manifest-v1.schema.json",
+    "schemas/state-v1.schema.json"
   ],
   "engines": {
     "node": ">=22"
@@ -59,7 +66,7 @@
     "jsonc-parser": "3.3.1"
   },
   "scripts": {
-    "test": "node --test tests/npm-toolbox.test.mjs tests/catalog-v1.test.mjs && node scripts/catalog-v1.mjs --check",
+    "test": "node --test tests/npm-toolbox.test.mjs tests/catalog-v1.test.mjs tests/environment-docs.test.mjs && node scripts/catalog-v1.mjs --check",
     "test:package": "node tests/package-smoke.mjs",
     "catalog:check": "node scripts/catalog-v1.mjs --check",
     "catalog:generate": "node scripts/catalog-v1.mjs --generate"

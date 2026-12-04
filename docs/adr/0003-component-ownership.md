@@ -1,6 +1,6 @@
 # ADR-003: Propriedade, estado e alterações reversíveis
 
-**Status:** proposta para adoção na 0.5.0 (AT-007/AT-010).
+**Status:** fundação de formatos e migração implementada na AT-007; journal e lifecycle aguardam AT-010 e tarefas seguintes. Consulte [documentação](../environment-state.md).
 **Contexto:** a 0.4.0 mantém lock com fingerprints para skills, sem controle equivalente dos outros componentes.
 
 ## Decisão proposta
