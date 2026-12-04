@@ -28,7 +28,7 @@ O nome npm escolhido é `@haimonvieira/agent-toolbox` (o nome sem escopo já est
 
 ## Escolha onde instalar
 
-A versão 0.4.0 abre um assistente no terminal quando chamada sem opções. Escolha instalação global, por projeto ou em uma pasta personalizada, destino das skills, perfil e componentes. O padrão global agora é `~/.agents/skills/` (compartilhado entre agentes compatíveis).
+A CLI abre um assistente no terminal quando chamada sem opções. Escolha instalação global, por projeto ou em uma pasta personalizada, destino das skills, perfil e componentes. O padrão global agora é `~/.agents/skills/` (compartilhado entre agentes compatíveis).
 
 | Destino | Comando (prefixo: npx -y github:haimonvieira/agent-toolbox) |
 |---|---|
@@ -38,7 +38,7 @@ A versão 0.4.0 abre um assistente no terminal quando chamada sem opções. Esco
 | Projeto | install --scope project --profile development |
 | Pasta personalizada | install --scope custom --skills-dir "CAMINHO" --profile design |
 
-Perfis: full, minimal, development, design e security. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
+Perfis: full, minimal, development, design e security. Na evolução 0.4.1, o assistente sugere minimal e a instalação sem terminal exige uma seleção explícita ou --yes. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
 
 Leia o [guia de escopos, Windows/macOS/Linux e manutenção](docs/install-scopes.md) antes de instalar. O instalador não requer permissão de administrador nem configura todos os usuários da máquina.
 
@@ -85,7 +85,7 @@ Nos exemplos, substitua `agent-toolbox` por `npx -y github:haimonvieira/agent-to
 | Comando | Ação |
 |---|---|
 | `agent-toolbox install` | Instala ferramentas e categorias suportadas |
-| `agent-toolbox install --dry-run` | Mostra o plano sem escrever ou baixar |
+| `agent-toolbox install --dry-run` | Simula localmente sem subprocessos, escritas ou rede após obter a CLI |
 | `agent-toolbox install --only skills,mcps` | Seleciona categorias |
 | `agent-toolbox install --only skills --skill skill-creator` | Instala uma ou várias skills (separadas por vírgula) |
 | `agent-toolbox install --only plugins --plugin opencode-mem` | Instala um plugin |

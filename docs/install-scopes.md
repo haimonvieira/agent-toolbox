@@ -76,6 +76,16 @@ Evidência da AT-002: OpenCode v2.4.1, em HOME e projeto temporários, confirmou
 
 Referência oficial: https://opencode.ai/docs/config/ e https://opencode.ai/docs/skills/.
 
+### Validação antecipada e instalação não interativa (0.4.1)
+
+A CLI verifica todos os filtros, opções, perfis, diretórios, configurações relevantes, registros de propriedade e pré-requisitos conhecidos antes de iniciar instalações. Se houver conflito detectável (por exemplo, MCP inexistente, configuração V1, plugin inválido, skill gerenciada modificada ou destino inseguro), não aplica as demais categorias. Variáveis de override de configuração do OpenCode são recusadas para adicionar novos plugins globais pela CLI nativa.
+
+O assistente interativo passa a sugerir o perfil **minimal**. Para executar sem perguntas, informe uma seleção explícita (`--profile`, `--only`, `--skill`, `--mcp`, `--plugin` ou `--tool`) ou confirme o conjunto amplo com `--yes`. Apenas escolher o escopo ou o destino não autoriza uma instalação inteira. Use `--interactive` para abrir o assistente com escopo já escolhido. Opções incompatíveis e flags sem efeito no comando são recusadas. O identificador nativo do plugin também é aceito como filtro.
+
+O `--dry-run` da CLI é estritamente local e somente leitura: não instala, não baixa, não executa subprocessos nem consulta versões de executáveis. A presença de binários pode ser inspecionada pelo filesystem; a compatibilidade de versões, conectividade e dependências externas é confirmada durante a aplicação. O plano não é uma promessa de sucesso futuro. Se estiver usando `npx` pela primeira vez, o próprio npm pode baixar o pacote da CLI antes de iniciar o modo dry-run; para simulação completamente offline, instale a CLI previamente. O wrapper `install.sh --dry-run` exige que as dependências já estejam instaladas e não executa npm ci.
+
+Erros descobertos apenas durante downloads, instalação de programas externos ou alterações concorrentes ainda podem gerar resultado parcial. As fases AT-004 e 0.5.0 tratam recuperação e journal transacional; a pré-validação não promete atomicidade.
+
 ## 3. Perfis e filtros
 
 | Perfil | Comportamento padrão global | Skills |

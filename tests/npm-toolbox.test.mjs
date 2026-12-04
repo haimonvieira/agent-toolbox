@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
 import {parse} from "jsonc-parser";
+import {pathToFileURL} from "node:url";
 const cli=path.resolve("bin/agent-toolbox.mjs");
 function fixture(t){
  const home=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),"toolbox-test-")));
@@ -12,8 +13,10 @@ function fixture(t){
  const config=path.join(home,"config","opencode");
  fs.mkdirSync(config,{recursive:true});
  const env={...process.env,HOME:home,USERPROFILE:home,XDG_CONFIG_HOME:path.join(home,"config"),XDG_DATA_HOME:path.join(home,"data")};
- const run=(...args)=>spawnSync(process.execPath,[cli,...args],{env,encoding:"utf8",timeout:30000});
- return {home,config,run};
+ for(const k of ["OPENCODE_CONFIG","OPENCODE_CONFIG_DIR","OPENCODE_CONFIG_CONTENT"])delete env[k];
+ const runEnv=(overrides,...args)=>spawnSync(process.execPath,[cli,...args],{env:{...env,...overrides},encoding:"utf8",timeout:30000});
+ const run=(...args)=>runEnv({},...args);
+ return {home,config,env,run,runEnv};
 }
 test("dry run does not write or download",t=>{
  const f=fixture(t),r=f.run("install","--dry-run","--only","mcps","--mcp","deepwiki");
@@ -250,4 +253,120 @@ test("dangling config link is not treated as a missing file on POSIX",t=>{
  fs.symlinkSync(outside,file);
  const r=f.run("install","--mcp","deepwiki");
  assert.equal(r.status,1,r.stderr);assert.ok(fs.lstatSync(file).isSymbolicLink());assert.ok(!fs.existsSync(outside));
+});
+
+test("non-TTY requires explicit install intent before writing",t=>{
+ const f=fixture(t);
+ for(const args of [[],["--scope","global"],["--target","opencode"],["--interactive"],["--interactive","--yes"],["--interactive","--dry-run"]]){
+  const r=f.run("install",...args);assert.equal(r.status,1,r.stdout+"\n"+r.stderr);
+ }
+ assert.deepEqual(fs.readdirSync(f.home),["config"]);
+ const r=f.run("install","--skill","incident-response");assert.equal(r.status,0,r.stderr);
+});
+test("all component filters are validated before any other category applies",t=>{
+ const f=fixture(t);
+ for(const [flag,value] of [["--mcp","missing-mcp"],["--plugin","missing-plugin"],["--tool","missing-tool"]]){
+  const r=f.run("install","--skill","incident-response",flag,value);
+  assert.equal(r.status,1,r.stdout+"\n"+r.stderr);assert.match(r.stderr,/Unknown/);
+ }
+ assert.deepEqual(fs.readdirSync(f.home),["config"]);
+});
+test("preflight rejects malformed or conflicting config before installing skills",t=>{
+ const f=fixture(t),file=path.join(f.config,"opencode.json");
+ for(const [body,args] of [
+  ["{bad",["--mcp","deepwiki"]],
+  ['{"mcp":{"old":{"type":"remote","url":"https://example.invalid"}}}',["--mcp","deepwiki"]],
+  ['{"plugins":{}}',["--plugin","ponytail"]],
+  ['{"plugins":[null]}',["--plugin","ponytail"]],
+  ['{"mcp":{"servers":null}}',["--mcp","deepwiki"]]
+ ]){
+  fs.writeFileSync(file,body);
+  const r=f.run("install","--skill","incident-response",...args);
+  assert.equal(r.status,1,r.stdout+"\n"+r.stderr);
+  assert.equal(fs.readFileSync(file,"utf8"),body);
+  assert.ok(!fs.existsSync(path.join(f.home,".agents")));
+  assert.deepEqual(fs.readdirSync(f.config),["opencode.json"]);
+ }
+});
+test("preflight rejects occupied incomplete skill before writing a valid selected skill",t=>{
+ const f=fixture(t),store=path.join(f.home,".agents","skills"),bad=path.join(store,"incident-response");
+ fs.mkdirSync(bad,{recursive:true});fs.writeFileSync(path.join(bad,"canary"),"keep");
+ const r=f.run("install","--skill","acquire-codebase-knowledge,incident-response");
+ assert.equal(r.status,1,r.stderr);
+ assert.deepEqual(fs.readdirSync(store),["incident-response"]);assert.equal(fs.readFileSync(path.join(bad,"canary"),"utf8"),"keep");
+});
+test("preflight checks all managed skills before removing any of them",t=>{
+ const f=fixture(t),store=path.join(f.home,".agents","skills");
+ const r=f.run("install","--skill","incident-response,acquire-codebase-knowledge");assert.equal(r.status,0,r.stderr);
+ const bad=path.join(store,"acquire-codebase-knowledge","SKILL.md");
+ fs.appendFileSync(bad,"\nuser change");
+ const before=fs.readFileSync(path.join(store,".agent-toolbox-lock.json"),"utf8");
+ const del=f.run("uninstall","--yes","--skill","incident-response,acquire-codebase-knowledge");
+ assert.equal(del.status,1,del.stderr);assert.match(del.stderr,/changed or missing/);
+ assert.ok(fs.existsSync(path.join(store,"incident-response","SKILL.md")));assert.match(fs.readFileSync(bad,"utf8"),/user change/);
+ assert.equal(fs.readFileSync(path.join(store,".agent-toolbox-lock.json"),"utf8"),before);
+});
+test("missing Git prerequisite fails before copying bundled skills",t=>{
+ const f=fixture(t),r=f.runEnv({PATH:""},"install","--skill","incident-response,skill-creator");
+ assert.equal(r.status,1,r.stdout+"\n"+r.stderr);assert.match(r.stderr,/Missing prerequisite: git/);
+ assert.deepEqual(fs.readdirSync(f.home),["config"]);
+});
+test("custom skills invalid registration does not create the destination",t=>{
+ const f=fixture(t),dest=path.join(f.home,"custom"),file=path.join(f.config,"opencode.json");
+ fs.writeFileSync(file,'{"skills":{"paths":[]}}');
+ const r=f.run("install","--scope","custom","--skills-dir",dest,"--skill","incident-response");
+ assert.equal(r.status,1,r.stderr);assert.ok(!fs.existsSync(dest));assert.equal(fs.readFileSync(file,"utf8"),'{"skills":{"paths":[]}}');
+});
+test("operation lock is detected before MCP or other writes",t=>{
+ const f=fixture(t),store=path.join(f.home,".agents","skills");fs.mkdirSync(store,{recursive:true});
+ const lock=path.join(store,".agent-toolbox-operation.lock");fs.writeFileSync(lock,"existing operation");
+ const r=f.run("install","--skill","incident-response","--mcp","deepwiki");
+ assert.equal(r.status,1,r.stderr);assert.match(r.stderr,/operation lock exists/);
+ assert.equal(fs.readFileSync(lock,"utf8"),"existing operation");assert.deepEqual(fs.readdirSync(f.config),[]);
+});
+test("full dry-run never spawns a subprocess or initiates network I/O",t=>{
+ const f=fixture(t),trap=path.join(f.home,"trap.mjs"),mark=path.join(f.home,"attempted"),fake=path.join(f.home,"fakebin");
+ fs.mkdirSync(fake);
+ for(const n of ["opencode","rtk","browse","graphify","npm","git","uv","node","curl","tar"]){
+  fs.writeFileSync(path.join(fake,n+(process.platform==="win32"?".exe":"")),"not executed",{mode:0o755});
+ }
+ fs.writeFileSync(trap,[
+  'import cp from "node:child_process";',
+  'import http from "node:http";',
+  'import https from "node:https";',
+  'import net from "node:net";',
+  'import fs from "node:fs";',
+  'import {syncBuiltinESMExports} from "node:module";',
+  'const fail=()=>{fs.writeFileSync(process.env.AT003_MARK,"attempt");throw Error("Forbidden external operation in dry-run");};',
+  'for(const k of ["spawnSync","spawn","exec","execSync","execFile","execFileSync","fork"])cp[k]=fail;',
+  'http.request=http.get=https.request=https.get=net.connect=net.createConnection=fail;',
+  'globalThis.fetch=fail;syncBuiltinESMExports();'
+ ].join("\n"));
+ const r=spawnSync(process.execPath,["--import",pathToFileURL(trap).href,cli,"install","--dry-run","--profile","full"],{
+  env:{...f.env,PATH:fake+path.delimiter+(process.env.PATH||""),AT003_MARK:mark},
+  encoding:"utf8",timeout:30000
+ });
+ assert.equal(r.status,0,r.stdout+"\n"+r.stderr);assert.match(r.stdout,/PLAN:/);
+ assert.ok(!fs.existsSync(mark));assert.ok(!fs.existsSync(path.join(f.home,".agents")));assert.ok(!fs.existsSync(path.join(f.home,"data")));assert.deepEqual(fs.readdirSync(f.config),[]);
+});
+test("flags cannot silently be ignored on non-install commands",t=>{
+ const f=fixture(t);
+ for(const args of [["doctor","--dry-run"],["doctor","--skill","incident-response"],["list","--profile","design"],["update","--plugin","ponytail"],["install","--scope","-y"],["install","--yes","-y"]]){
+  const r=f.run(...args);assert.equal(r.status,1,r.stdout+"\n"+r.stderr);
+ }
+ assert.deepEqual(fs.readdirSync(f.home),["config"]);
+});
+test("plugin IDs are accepted as exact catalog selectors",t=>{
+ const f=fixture(t),r=f.run("install","--dry-run","--plugin","aiev.todolist");
+ assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/opencode-todolist@0.6.1/);
+ assert.equal((r.stdout.match(/\[plan\] \["opencode","plugin","add",/g)||[]).length,1);
+});
+
+
+test("native OpenCode configuration override blocks global plugin plan without exposing its value",t=>{
+ const f=fixture(t),canary="SECRET_OVERRIDE_CANARY";
+ const r=f.runEnv({OPENCODE_CONFIG_CONTENT:canary},"install","--dry-run","--skill","incident-response","--plugin","ponytail");
+ assert.equal(r.status,1);assert.match(r.stderr,/OPENCODE_CONFIG_CONTENT overrides/);
+ assert.ok(!((r.stderr+r.stdout).includes(canary)));
+ assert.deepEqual(fs.readdirSync(f.home),["config"]);
 });
