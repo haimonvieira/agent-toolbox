@@ -9,7 +9,7 @@ import {fileURLToPath} from "node:url";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const pkg=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8"));
 const expected=JSON.parse(fs.readFileSync(path.join(root,"tests/package-files.json"),"utf8"));
-const temp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),"agent-toolbox-package-")));
+const temp=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),"agent-toolbox-package-")));
 const npm=process.env.npm_execpath;
 assert.ok(npm&&path.basename(npm)==="npm-cli.js","Run using npm run test:package");
 const home=path.join(temp,"home"),work=path.join(temp,"consumer"),out=path.join(temp,"pack"),project=path.join(temp,"projeto com espaço");
