@@ -89,7 +89,7 @@ if(args[0]==="--migrate-v2"){
   fs.writeFileSync(path.join(old,"README.md"),markdown(doc));
  }else{
   assert.deepEqual(projection,legacyRead(),"V2 projections drifted; run npm run catalog:generate");
-  assert.equal(fs.readFileSync(path.join(old,"README.md"),"utf8"),markdown(doc),"Catalog documentation drifted");
+  if(fs.readFileSync(path.join(old,"README.md"),"utf8").replace(/\r\n/g,"\n")!==markdown(doc))throw Error("Catalog documentation drifted; run npm run catalog:generate");
   console.log("Catalog OK:",doc.components.length,"components,",Object.keys(doc.profiles).length,"profiles, schema",doc.schemaVersion);
  }
 }else throw Error("Usage: --check | --generate | --migrate-v2");
