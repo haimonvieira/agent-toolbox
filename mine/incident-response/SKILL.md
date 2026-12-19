@@ -112,7 +112,7 @@ dependencies:
 
 ### Padrão aplicado
 **Padrão B (Escrita com Validação)** — skill lê logs, decide gravidade, cria ticket,
-verifica criação, e só então comunica. Veja `references/mcp-integration-patterns.md`.
+verifica criação, e só então comunica.
 
 ---
 
