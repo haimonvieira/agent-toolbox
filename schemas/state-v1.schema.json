@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-toolbox.local/schemas/state-v1.schema.json",
+  "title": "Agent Toolbox local skill migration snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "skill-migration-snapshot"
+    },
+    "scopeKey": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "project",
+        "custom"
+      ]
+    },
+    "skillTarget": {
+      "enum": [
+        "shared",
+        "opencode",
+        "claude-code"
+      ]
+    },
+    "legacyLockSha256": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^skill:[a-z0-9][a-z0-9_-]*$",
+                "maxLength": 150
+              },
+              "ownership": {
+                "const": "managed"
+              },
+              "evidence": {
+                "const": "legacy-lock-v1"
+              },
+              "recordedSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "maxLength": 64
+              },
+              "observedSha256": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "health": {
+                "enum": [
+                  "intact",
+                  "modified",
+                  "missing",
+                  "unverified"
+                ]
+              },
+              "source": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "bundled"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "git"
+                      },
+                      "repository": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$",
+                        "maxLength": 220
+                      },
+                      "commit": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40}$",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "repository",
+                      "commit"
+                    ]
+                  }
+                ]
+              },
+              "toolboxVersion": {
+                "type": "string",
+                "pattern": "^0\\.4\\.(0|[1-9][0-9]*)$",
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "id",
+              "ownership",
+              "evidence",
+              "recordedSha256",
+              "observedSha256",
+              "health",
+              "source",
+              "toolboxVersion"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^skill:[a-z0-9][a-z0-9_-]*$",
+                "maxLength": 150
+              },
+              "ownership": {
+                "const": "external"
+              },
+              "evidence": {
+                "const": "observed-only"
+              },
+              "health": {
+                "enum": [
+                  "present",
+                  "unverified"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "ownership",
+              "evidence",
+              "health"
+            ]
+          }
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "scopeKey",
+    "scope",
+    "skillTarget",
+    "legacyLockSha256",
+    "components"
+  ]
+}

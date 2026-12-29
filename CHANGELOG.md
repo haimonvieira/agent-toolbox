@@ -3,6 +3,7 @@
 ## Unreleased (0.5.0)
 
 - AT-006: catálogo canônico versionado com 206 componentes, schema estrito, projeções V2 e validação de referências.
+- AT-007: schemas de manifesto, lock portátil e snapshot de estado local; validação de resolução e migração explícita de ownership de skills 0.4.x.
 
 ## 0.4.1
 

@@ -86,8 +86,22 @@ try{
  assert.equal(fs.readFileSync(configFile,"utf8"),original);
  assert.ok(!fs.existsSync(path.join(home,".agents")));
  assert.ok(!fs.existsSync(data));
+ const legacyFile=path.join(skills,".agent-toolbox-lock.json"),legacyBefore=fs.readFileSync(legacyFile);
+ assert.match(cli("migrate-state","--scope","project","--dry-run"),/"intact": 1/);
+ assert.ok(!fs.existsSync(data));
+ assert.match(cli("migrate-state","--scope","project","--yes"),/"action": "written"/);
+ const stateDir=path.join(data,"agent-toolbox","state","v1"),stateFiles=fs.readdirSync(stateDir);
+ assert.equal(stateFiles.length,1);assert.match(stateFiles[0],/^[a-f0-9]{64}\.json$/);
+ const snapshotFile=path.join(stateDir,stateFiles[0]),snapshot=JSON.parse(fs.readFileSync(snapshotFile,"utf8"));
+ assert.equal(snapshot.components[0].id,"skill:incident-response");
+ assert.equal(snapshot.components[0].health,"intact");
+ assert.equal(snapshot.components[0].ownership,"managed");
+ assert.deepEqual(fs.readFileSync(legacyFile),legacyBefore);
+ assert.match(cli("migrate-state","--scope","project","--yes"),/"action": "unchanged"/);
  assert.match(cli("uninstall","--scope","project","--skill","incident-response","--yes"),/0 failures/);
  assert.ok(!fs.existsSync(path.join(skills,"incident-response")));
+ assert.match(cli("migrate-state","--scope","project","--yes"),/"managed": 0/);
+ assert.equal(JSON.parse(fs.readFileSync(snapshotFile,"utf8")).components.length,0);
  assert.equal(fs.readFileSync(configFile,"utf8"),original);
- console.log("SMOKE PASS:",process.platform,process.arch,process.version,"| installed tarball, npm bin, help/version, dry-run, bundled skill, disabled MCP, removal, global isolation");
+ console.log("SMOKE PASS:",process.platform,process.arch,process.version,"| installed tarball, npm bin, help/version, dry-run, bundled skill, disabled MCP, state migration, removal, global isolation");
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

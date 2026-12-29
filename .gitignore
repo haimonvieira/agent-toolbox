@@ -61,3 +61,7 @@ __pycache__/
 .agent-toolbox-lock.json.tmp-*
 .toolbox-*/
 opencode.json*.agent-toolbox.*
+
+# Local Toolbox migration/state metadata (portable agent-toolbox.lock.json is not ignored)
+.agent-toolbox-state/
+.agent-toolbox-state.json

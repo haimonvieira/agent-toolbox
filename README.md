@@ -110,4 +110,6 @@ O instalador preserva entradas existentes, aceita JSONC, faz backup antes de alt
 
 O catálogo canônico da próxima versão está em [catalogs/catalog-v1.json](catalogs/catalog-v1.json), validado pelo [schema v1](schemas/catalog-v1.schema.json). Consulte [documentação do catálogo](docs/catalog-v1.md). Os arquivos V2 são projeções geradas.
 
+A fundação dos formatos da 0.5.0 está documentada em [manifesto, lock e estado local](docs/environment-state.md). O comando `migrate-state --dry-run` inspeciona o registro de skills existente; `--yes` grava apenas um snapshot local. Não instala componentes nem adota itens sem registro.
+
 Validação local: `npm ci --ignore-scripts && npm test && npm run test:package`. O CI valida as linhas Node 22, 24 e 26 em Linux, macOS e Windows (nove combinações), com instalação real do tarball e conferência exata dos arquivos distribuídos. A auditoria histórica roda no Linux. Consulte o [changelog](CHANGELOG.md) e [a documentação oficial de versões Node.js](https://nodejs.org/en/about/previous-releases). A lista de plugins deve ser consultada a partir da pasta pessoal, pois a descoberta do OpenCode pode variar por diretório.

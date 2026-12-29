@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agent-toolbox.local/schemas/lock-v1.schema.json",
+  "title": "Agent Toolbox portable resolution lock v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 64
+    },
+    "catalogSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$",
+            "maxLength": 180
+          },
+          "source": {
+            "$ref": "https://agent-toolbox.local/schemas/catalog-v1.schema.json#/properties/components/items/properties/source"
+          },
+          "strategy": {
+            "enum": [
+              "git-skill",
+              "bundled-skill",
+              "npm-plugin",
+              "git-plugin",
+              "remote-mcp",
+              "npm-mcp",
+              "uv-mcp",
+              "binary-mcp",
+              "generated-hook",
+              "review-hook",
+              "npm-tool",
+              "uv-tool",
+              "release-tool",
+              "prerequisite",
+              "optional",
+              "catalog-only",
+              "manual"
+            ]
+          },
+          "resolution": {
+            "enum": [
+              "pinned",
+              "unversioned",
+              "manual"
+            ]
+          },
+          "requested": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$",
+              "maxLength": 180
+            },
+            "uniqueItems": true
+          },
+          "optional": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(skill|mcp|plugin|hook|tool):[a-z0-9][a-z0-9._-]*$",
+              "maxLength": 180
+            },
+            "uniqueItems": true
+          },
+          "bundledSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "strategy",
+          "resolution",
+          "requested",
+          "required",
+          "optional"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "catalogSha256",
+    "manifestSha256",
+    "components"
+  ]
+}
