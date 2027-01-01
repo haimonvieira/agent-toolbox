@@ -86,5 +86,20 @@
       "lgpd-code-review",
       "verification-before-completion"
     ]
+  },
+  "daily": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "ponytail",
+      "systematic-debugging",
+      "verification-before-completion",
+      "impeccable",
+      "basecoat",
+      "emil-design-eng",
+      "php-modernization",
+      "lgpd-code-review"
+    ]
   }
 }

@@ -2,7 +2,7 @@
 
 O arquivo [catalog-v1.json](../catalogs/catalog-v1.json) é a fonte canônica de componentes e perfis da CLI. O [schema JSON](../schemas/catalog-v1.schema.json) usa JSON Schema draft-07 e Ajv 8.20.0, com validação estrita antes de qualquer operação. A versão do schema (1) é independente da versão da CLI e da versão do catálogo (1.0.0).
 
-A migração preserva os 206 componentes e cinco perfis da v0.4.1, inclusive itens manuais, pins, evidências e configurações desabilitadas. Os JSONs em catalogs/opencode-v2 e o README daquele diretório são projeções de compatibilidade, não fontes independentes. A CLI projeta o catálogo validado em memória para continuar utilizando o executor anterior. Nenhum instalador novo foi introduzido nesta tarefa.
+A migração preserva os 206 componentes e cinco perfis da v0.4.1 (o catálogo atual soma 209 componentes e seis perfis), inclusive itens manuais, pins, evidências e configurações desabilitadas. Os JSONs em catalogs/opencode-v2 e o README daquele diretório são projeções de compatibilidade, não fontes independentes. A CLI projeta o catálogo validado em memória para continuar utilizando o executor anterior. Nenhum instalador novo foi introduzido nesta tarefa.
 
 ## Identidade e estrutura
 

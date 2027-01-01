@@ -4,7 +4,7 @@ Fonte canônica: [catalog-v1.json](../catalog-v1.json). Este documento e os JSON
 
 Metadados de compatibilidade são declarados, não certificação de runtime. Licença desconhecida não significa licença concedida.
 
-## skills (147)
+## skills (150)
 
 [JSON](skills.json)
 
@@ -157,6 +157,9 @@ Metadados de compatibilidade são declarados, não certificação de runtime. Li
 | zeroize-audit | installable | trailofbits/skills |
 | incident-response | bundled | mine/incident-response/SKILL.md |
 | acquire-codebase-knowledge | bundled | mine/skills/acquire-codebase-knowledge/SKILL.md |
+| basecoat | installable | hunvreus/basecoat |
+| emil-design-eng | installable | emilkowalski/skills |
+| php-modernization | installable | netresearch/php-modernization-skill |
 
 ## mcps (37)
 
@@ -247,4 +250,4 @@ Metadados de compatibilidade são declarados, não certificação de runtime. Li
 
 ## Perfis
 
-[profiles.json](profiles.json): full, minimal, development, design, security.
+[profiles.json](profiles.json): full, minimal, development, design, security, daily.

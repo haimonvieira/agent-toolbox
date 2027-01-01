@@ -95,6 +95,7 @@ Erros descobertos apenas durante downloads, instalação de programas externos o
 | development | Skills | Desenvolvimento, testes e Git |
 | design | Skills | UI/UX, acessibilidade, Figma e frontend |
 | security | Skills | Auditoria, Semgrep, incidentes e LGPD (manual) |
+| daily | Skills | As 8 de uso diário ([lista e MCPs](https://github.com/haimonvieira/agent-toolbox/blob/main/docs/daily-stack.md)); LGPD é manual |
 
 Consulte [profiles.json](../catalogs/opencode-v2/profiles.json) para a lista exata. --only substitui as categorias do perfil, e --skill substitui a seleção de skills. Os filtros individuais selecionam a respectiva categoria quando --only não foi informado.
 

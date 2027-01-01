@@ -2,6 +2,7 @@
 
 ## Unreleased (0.5.0)
 
+- Perfil `daily` com as skills de uso diário; entram no catálogo `basecoat`, `emil-design-eng` e `php-modernization`, fixadas por commit. MCPs do dia a dia em docs/daily-stack.md.
 - AT-006: catálogo canônico versionado com 206 componentes, schema estrito, projeções V2 e validação de referências.
 
 ## 0.4.1

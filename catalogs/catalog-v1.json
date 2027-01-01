@@ -7948,6 +7948,164 @@
       }
     },
     {
+      "id": "skill:basecoat",
+      "category": "skill",
+      "name": "basecoat",
+      "source": {
+        "kind": "git",
+        "repository": "hunvreus/basecoat",
+        "commit": "9d84b34dd877a854d42d8db300befe1afc527bde",
+        "path": "skills/basecoat/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:emil-design-eng",
+      "category": "skill",
+      "name": "emil-design-eng",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+        "path": "skills/emil-design-eng/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:php-modernization",
+      "category": "skill",
+      "name": "php-modernization",
+      "source": {
+        "kind": "git",
+        "repository": "netresearch/php-modernization-skill",
+        "commit": "372c8d00a99957e592c1b0309b43a3c25e686566",
+        "path": "skills/php-modernization/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "unknown"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME; upstream declares MIT AND CC-BY-SA-4.0, compound expressions are not supported by schema v1"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
       "id": "mcp:aas-core",
       "category": "mcp",
       "name": "aas-core",
@@ -10555,6 +10713,21 @@
         "incident-response",
         "lgpd-code-review",
         "verification-before-completion"
+      ]
+    },
+    "daily": {
+      "categories": [
+        "skills"
+      ],
+      "skills": [
+        "ponytail",
+        "systematic-debugging",
+        "verification-before-completion",
+        "impeccable",
+        "basecoat",
+        "emil-design-eng",
+        "php-modernization",
+        "lgpd-code-review"
       ]
     }
   }
