@@ -144,7 +144,7 @@
     "name": "break-ui",
     "status": "installable",
     "source": "emilkowalski/skills",
-    "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
     "path": "skills/break-ui/SKILL.md",
     "evidence": "design stack provenance marker and exact Git tree path verified"
   },
@@ -1139,9 +1139,137 @@
     "name": "emil-design-eng",
     "status": "installable",
     "source": "emilkowalski/skills",
-    "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
     "path": "skills/emil-design-eng/SKILL.md",
     "evidence": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME"
+  },
+  {
+    "name": "animate-expo",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/animate-expo/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "animation-vocabulary",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/animation-vocabulary/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "apple-design",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/apple-design/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "ask-emil",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/ask-emil/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "ask-sonner",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/ask-sonner/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "choreograph",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/choreograph/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "find-me-a-prompt",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/find-me-a-prompt/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "fix-layout-shift",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/fix-layout-shift/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "gestures",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/gestures/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "improve-animations",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/improve-animations/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "learn-taste",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/learn-taste/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "mobile-native",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/mobile-native/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "pick-ui-library",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/pick-ui-library/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "prototype",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/prototype/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "ui-research",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/ui-research/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+  },
+  {
+    "name": "write-swift",
+    "status": "installable",
+    "source": "emilkowalski/skills",
+    "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+    "path": "skills/write-swift/SKILL.md",
+    "evidence": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
   },
   {
     "name": "php-modernization",

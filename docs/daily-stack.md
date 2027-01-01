@@ -31,6 +31,16 @@ Acrescente `--dry-run` para conferir antes. No Claude Code, use `--target claude
 | `php-modernization` | Código PHP novo ou tocado |
 | `lgpd-code-review` | Dado pessoal. Instalação manual, sem origem pública no catálogo |
 
+## Coleção do Emil Kowalski (perfil `emil`)
+
+`emil-design-eng` é uma das 18 skills de [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT). Para instalar todas:
+
+```bash
+npx -y github:haimonvieira/agent-toolbox install --profile emil --only skills
+```
+
+`animate-expo` é para React Native e `write-swift` para Swift. `review-animations`, que continua no catálogo, foi incorporada pelo autor à `improve-animations`.
+
 ## MCPs
 
 | MCP | Para quê |
