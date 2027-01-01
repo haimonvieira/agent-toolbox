@@ -55,7 +55,7 @@ Requisitos: Node.js >=22, npm, Git, curl e tar para RTK. Graphify e Semgrep requ
 
 A fonte de verdade do instalador está em catalogs/opencode-v2/.
 
-- skills.json: 147 registros (131 origens Git fixadas por commit, 2 skills próprias incluídas, 14 manuais).
+- skills.json: 166 registros (150 origens Git fixadas por commit, 2 skills próprias incluídas, 14 manuais).
 - mcps.json: 37 servidores (22 remotos, 5 pacotes npm locais, 1 Semgrep, 1 Browse e 8 dependências externas/manuais).
 - plugins.json: 10 pacotes, todos com instalação nativa verificada em OpenCode 2.4.1 e IDs observados na listagem global.
 - hooks.json: 4 hooks locais; RTK gerado pelo instalador oficial; os 3 restantes requerem revisão.

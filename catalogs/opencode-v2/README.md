@@ -4,7 +4,7 @@ Fonte canônica: [catalog-v1.json](../catalog-v1.json). Este documento e os JSON
 
 Metadados de compatibilidade são declarados, não certificação de runtime. Licença desconhecida não significa licença concedida.
 
-## skills (147)
+## skills (166)
 
 [JSON](skills.json)
 
@@ -157,6 +157,25 @@ Metadados de compatibilidade são declarados, não certificação de runtime. Li
 | zeroize-audit | installable | trailofbits/skills |
 | incident-response | bundled | mine/incident-response/SKILL.md |
 | acquire-codebase-knowledge | bundled | mine/skills/acquire-codebase-knowledge/SKILL.md |
+| basecoat | installable | hunvreus/basecoat |
+| emil-design-eng | installable | emilkowalski/skills |
+| animate-expo | installable | emilkowalski/skills |
+| animation-vocabulary | installable | emilkowalski/skills |
+| apple-design | installable | emilkowalski/skills |
+| ask-emil | installable | emilkowalski/skills |
+| ask-sonner | installable | emilkowalski/skills |
+| choreograph | installable | emilkowalski/skills |
+| find-me-a-prompt | installable | emilkowalski/skills |
+| fix-layout-shift | installable | emilkowalski/skills |
+| gestures | installable | emilkowalski/skills |
+| improve-animations | installable | emilkowalski/skills |
+| learn-taste | installable | emilkowalski/skills |
+| mobile-native | installable | emilkowalski/skills |
+| pick-ui-library | installable | emilkowalski/skills |
+| prototype | installable | emilkowalski/skills |
+| ui-research | installable | emilkowalski/skills |
+| write-swift | installable | emilkowalski/skills |
+| php-modernization | installable | netresearch/php-modernization-skill |
 
 ## mcps (37)
 
@@ -247,4 +266,4 @@ Metadados de compatibilidade são declarados, não certificação de runtime. Li
 
 ## Perfis
 
-[profiles.json](profiles.json): full, minimal, development, design, security.
+[profiles.json](profiles.json): full, minimal, development, design, security, daily, emil.

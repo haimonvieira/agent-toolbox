@@ -1320,14 +1320,15 @@
       "source": {
         "kind": "git",
         "repository": "emilkowalski/skills",
-        "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
         "path": "skills/break-ui/SKILL.md"
       },
       "install": {
         "strategy": "git-skill"
       },
       "license": {
-        "status": "unknown"
+        "status": "declared",
+        "expression": "MIT"
       },
       "compatibility": {
         "agents": [
@@ -1349,7 +1350,7 @@
       },
       "evidence": {
         "level": "source-recorded",
-        "recordedAt": "2026-12-04",
+        "recordedAt": "2027-01-01",
         "detail": "design stack provenance marker and exact Git tree path verified"
       },
       "dependencies": {
@@ -7948,6 +7949,1012 @@
       }
     },
     {
+      "id": "skill:basecoat",
+      "category": "skill",
+      "name": "basecoat",
+      "source": {
+        "kind": "git",
+        "repository": "hunvreus/basecoat",
+        "commit": "9d84b34dd877a854d42d8db300befe1afc527bde",
+        "path": "skills/basecoat/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:emil-design-eng",
+      "category": "skill",
+      "name": "emil-design-eng",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/emil-design-eng/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:animate-expo",
+      "category": "skill",
+      "name": "animate-expo",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/animate-expo/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:animation-vocabulary",
+      "category": "skill",
+      "name": "animation-vocabulary",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/animation-vocabulary/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:apple-design",
+      "category": "skill",
+      "name": "apple-design",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/apple-design/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:ask-emil",
+      "category": "skill",
+      "name": "ask-emil",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/ask-emil/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:ask-sonner",
+      "category": "skill",
+      "name": "ask-sonner",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/ask-sonner/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:choreograph",
+      "category": "skill",
+      "name": "choreograph",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/choreograph/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:find-me-a-prompt",
+      "category": "skill",
+      "name": "find-me-a-prompt",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/find-me-a-prompt/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:fix-layout-shift",
+      "category": "skill",
+      "name": "fix-layout-shift",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/fix-layout-shift/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:gestures",
+      "category": "skill",
+      "name": "gestures",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/gestures/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:improve-animations",
+      "category": "skill",
+      "name": "improve-animations",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/improve-animations/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:learn-taste",
+      "category": "skill",
+      "name": "learn-taste",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/learn-taste/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:mobile-native",
+      "category": "skill",
+      "name": "mobile-native",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/mobile-native/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:pick-ui-library",
+      "category": "skill",
+      "name": "pick-ui-library",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/pick-ui-library/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:prototype",
+      "category": "skill",
+      "name": "prototype",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/prototype/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:ui-research",
+      "category": "skill",
+      "name": "ui-research",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/ui-research/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:write-swift",
+      "category": "skill",
+      "name": "write-swift",
+      "source": {
+        "kind": "git",
+        "repository": "emilkowalski/skills",
+        "commit": "68bb9f8d35d914dc699e2e2e0540ab88d80f3717",
+        "path": "skills/write-swift/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "declared",
+        "expression": "MIT"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "Exact Git tree path verified at the pinned commit; installed in isolated HOME"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
+      "id": "skill:php-modernization",
+      "category": "skill",
+      "name": "php-modernization",
+      "source": {
+        "kind": "git",
+        "repository": "netresearch/php-modernization-skill",
+        "commit": "372c8d00a99957e592c1b0309b43a3c25e686566",
+        "path": "skills/php-modernization/SKILL.md"
+      },
+      "install": {
+        "strategy": "git-skill"
+      },
+      "license": {
+        "status": "unknown"
+      },
+      "compatibility": {
+        "agents": [
+          "shared-skills",
+          "opencode-v2",
+          "claude-code-skills"
+        ],
+        "scopes": [
+          "global",
+          "project",
+          "custom"
+        ],
+        "platforms": [
+          "linux",
+          "darwin",
+          "win32"
+        ],
+        "status": "declared"
+      },
+      "evidence": {
+        "level": "source-recorded",
+        "recordedAt": "2027-01-01",
+        "detail": "SKILL.md at the pinned commit matches the copy in daily use (git blob hash); installed in isolated HOME; upstream declares MIT AND CC-BY-SA-4.0, compound expressions are not supported by schema v1"
+      },
+      "dependencies": {
+        "required": [
+          "tool:git"
+        ],
+        "optional": []
+      },
+      "conflicts": [],
+      "overlaps": [],
+      "auth": {
+        "environment": [],
+        "connection": "not-applicable"
+      }
+    },
+    {
       "id": "mcp:aas-core",
       "category": "mcp",
       "name": "aas-core",
@@ -10555,6 +11562,46 @@
         "incident-response",
         "lgpd-code-review",
         "verification-before-completion"
+      ]
+    },
+    "daily": {
+      "categories": [
+        "skills"
+      ],
+      "skills": [
+        "ponytail",
+        "systematic-debugging",
+        "verification-before-completion",
+        "impeccable",
+        "basecoat",
+        "emil-design-eng",
+        "php-modernization",
+        "lgpd-code-review"
+      ]
+    },
+    "emil": {
+      "categories": [
+        "skills"
+      ],
+      "skills": [
+        "animate-expo",
+        "animation-vocabulary",
+        "apple-design",
+        "ask-emil",
+        "ask-sonner",
+        "break-ui",
+        "choreograph",
+        "emil-design-eng",
+        "find-me-a-prompt",
+        "fix-layout-shift",
+        "gestures",
+        "improve-animations",
+        "learn-taste",
+        "mobile-native",
+        "pick-ui-library",
+        "prototype",
+        "ui-research",
+        "write-swift"
       ]
     }
   }

@@ -38,7 +38,7 @@ A CLI abre um assistente no terminal quando chamada sem opções. Escolha instal
 | Projeto | install --scope project --profile development |
 | Pasta personalizada | install --scope custom --skills-dir "CAMINHO" --profile design |
 
-Perfis: full, minimal, development, design e security. Na versão 0.4.1, o assistente sugere minimal e a instalação sem terminal exige uma seleção explícita ou --yes. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
+Perfis: full, minimal, development, design, security, emil (coleção completa do Emil Kowalski) e daily (o que uso todo dia: [stack diária](https://github.com/haimonvieira/agent-toolbox/blob/main/docs/daily-stack.md)). Na versão 0.4.1, o assistente sugere minimal e a instalação sem terminal exige uma seleção explícita ou --yes. O escopo projeto e o personalizado instalam somente skills por padrão. O modo project permite registrar MCPs remotos e plugins locais explicitamente; ferramentas executáveis são globais.
 
 Leia o [guia de escopos, Windows/macOS/Linux e manutenção](docs/install-scopes.md) antes de instalar. O instalador não requer permissão de administrador nem configura todos os usuários da máquina.
 
@@ -46,7 +46,7 @@ Leia o [guia de escopos, Windows/macOS/Linux e manutenção](docs/install-scopes
 
 | Categoria | Inventário | Evidência |
 |---|---:|---|
-| Skills | 147 | 133 instaladas em HOME isolado; 14 manuais |
+| Skills | 166 | 152 instaladas em HOME isolado; 14 manuais |
 | MCPs | 37 | 31 registrados em teste; 5 pacotes npm baixados |
 | Plugins npm/Git | 10 | 10 instalações nativas testadas; 10 IDs observados |
 | Hooks locais | 4 | RTK gerado e testado; 3 manuais |

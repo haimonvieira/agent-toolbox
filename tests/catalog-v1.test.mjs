@@ -10,7 +10,7 @@ const item=(doc,id)=>doc.components.find(c=>c.id===id);
 const reject=(change,pattern)=>{const doc=copy();change(doc);assert.throws(()=>validateCatalog(doc),pattern);};
 test("canonical migration preserves every V2 definition, manual status and profile",()=>{
  const {catalog,profiles}=projectLegacy(canonical);
- const counts={skills:147,mcps:37,plugins:10,hooks:4,tools:8};
+ const counts={skills:166,mcps:37,plugins:10,hooks:4,tools:8};
  for(const [key,rows] of Object.entries(catalog)){
   assert.equal(rows.length,counts[key]);
   assert.deepEqual(rows,JSON.parse(fs.readFileSync(path.join("catalogs/opencode-v2",key+".json"),"utf8")));

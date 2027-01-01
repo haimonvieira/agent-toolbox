@@ -86,5 +86,45 @@
       "lgpd-code-review",
       "verification-before-completion"
     ]
+  },
+  "daily": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "ponytail",
+      "systematic-debugging",
+      "verification-before-completion",
+      "impeccable",
+      "basecoat",
+      "emil-design-eng",
+      "php-modernization",
+      "lgpd-code-review"
+    ]
+  },
+  "emil": {
+    "categories": [
+      "skills"
+    ],
+    "skills": [
+      "animate-expo",
+      "animation-vocabulary",
+      "apple-design",
+      "ask-emil",
+      "ask-sonner",
+      "break-ui",
+      "choreograph",
+      "emil-design-eng",
+      "find-me-a-prompt",
+      "fix-layout-shift",
+      "gestures",
+      "improve-animations",
+      "learn-taste",
+      "mobile-native",
+      "pick-ui-library",
+      "prototype",
+      "ui-research",
+      "write-swift"
+    ]
   }
 }
